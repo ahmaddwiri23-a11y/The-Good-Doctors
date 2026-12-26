@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Details | TGD “ The Good Doctors</title>
+  <!-- Open Graph & Twitter Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Event Details | TGD “ The Good Doctors" />
+  <meta property="og:description" content="The Good Doctors (TGD) — Jordanian Medical Student Platform." />
+  <meta property="og:url" content="https://tgd2026.netlify.app/event-detail" />
+  <!-- TODO: replace og:image with dedicated 1200x630 TGD social share image -->
+  <meta property="og:image" content="https://tgd2026.netlify.app/assets/images/tgd-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Event Details | TGD “ The Good Doctors" />
+  <meta name="twitter:description" content="The Good Doctors (TGD) — Jordanian Medical Student Platform." />
+  <meta name="twitter:image" content="https://tgd2026.netlify.app/assets/images/tgd-logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tgd-theme.css" />
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-[#4B6B94] selection:text-white">
+
+  <!-- Header -->
+  <header id="tgd-header"></header>
+
+  <main>
+    <!-- Breadcrumb -->
+    <div class="bg-slate-50 border-b border-slate-200 py-3">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="tgd-breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/events">Events & Workshops</a>
+          <span>/</span>
+          <span id="breadcrumb-event-title" class="text-[#0B1B3D] font-bold truncate max-w-xs sm:max-w-md">Event Overview</span>
+        </nav>
+      </div>
+    </div>
+
+    <!-- EVENT HERO SECTION -->
+    <section class="py-12 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          
+          <!-- Left Main Body -->
+          <div class="lg:col-span-8 space-y-8">
+            
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <span id="event-cat-badge" class="badge-pill bg-amber-100 text-amber-800 border border-amber-200">Clinical Workshop</span>
+                <span id="event-status-badge" class="badge-pill bg-emerald-100 text-emerald-800 border border-emerald-200">Registration Open</span>
+              </div>
+
+              <h1 id="event-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B1B3D] tracking-tight leading-tight">
+                Loading Event Details...
+              </h1>
+            </div>
+
+            <!-- Event Cover Image -->
+            <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-200 h-72 sm:h-96 bg-slate-100">
+              <img id="event-cover-img" src="" alt="Event Cover" class="w-full h-full object-cover" />
+            </div>
+
+            <!-- Description -->
+            <div>
+              <h3 class="text-base font-bold text-[#0B1B3D] mb-3">About This Clinical Session</h3>
+              <p id="event-description" class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                Description loading...
+              </p>
+            </div>
+
+            <!-- Agenda Schedule Timeline -->
+            <div>
+              <h3 class="text-base font-bold text-[#0B1B3D] mb-4 flex items-center gap-2">
+                <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Session Agenda & Schedule</span>
+              </h3>
+              <div id="event-agenda-list" class="space-y-3 relative pl-6 border-l-2 border-slate-200">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+
+            <!-- Speaker Box -->
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-100 text-[#0B1B3D] font-black flex items-center justify-center shrink-0">
+                MD
+              </div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Featured Speaker / Examiner</span>
+                <h4 class="text-base font-bold text-[#0B1B3D] mt-0.5" id="event-speaker-name">Dr. Tariq Al-Husseini</h4>
+                <p class="text-xs text-slate-600 mt-1">
+                  Cardiology Consultant & Clinical Faculty Examiner, Jordan University Hospital.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Sidebar (Registration Box & Venue Details) -->
+          <div class="lg:col-span-4 space-y-6">
+            
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-lg space-y-5 sticky top-24">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Event Pass Registration</h3>
+
+              <div class="space-y-3 text-xs">
+                <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+                  <svg class="w-5 h-5 text-teal-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  <div>
+                    <div class="font-bold text-slate-800">Date</div>
+                    <div class="text-slate-500" id="sidebar-event-date">Nov 28, 2026</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+                  <svg class="w-5 h-5 text-teal-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <div>
+                    <div class="font-bold text-slate-800">Timing</div>
+                    <div class="text-slate-500" id="sidebar-event-time">04:00 PM - 07:30 PM</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+                  <svg class="w-5 h-5 text-teal-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <div>
+                    <div class="font-bold text-slate-800">Location</div>
+                    <div class="text-slate-500" id="sidebar-event-location">Main Auditorium & Stream</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Capacity bar -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-bold text-slate-600">
+                  <span>Seats Booked:</span>
+                  <span id="sidebar-seats-count">132 / 150</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden border border-slate-200">
+                  <div id="sidebar-capacity-bar" class="bg-teal-500 h-2.5 rounded-full" style="width: 88%"></div>
+                </div>
+              </div>
+
+              <!-- Register button -->
+              <button id="open-register-modal-btn" class="w-full btn-tgd-primary py-3.5 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider shadow-md">
+                Reserve Free Student Seat &rarr;
+              </button>
+
+              <div class="text-[11px] text-center text-slate-400">
+                Participation is free of charge for medical students. Certificate issued upon completion.
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTRATION MODAL -->
+    <div id="event-reg-modal" class="fixed inset-0 z-50 hidden bg-[#0B1B3D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 transition-all p-6 sm:p-8 relative">
+        <button onclick="closeRegModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 font-bold text-sm">âœ•</button>
+
+        <div id="reg-form-container">
+          <span class="badge-pill bg-teal-100 text-teal-800 mb-2">Student Seat Booking</span>
+          <h3 class="text-2xl font-extrabold text-[#0B1B3D] mb-1">Confirm Your Attendance</h3>
+          <p class="text-xs text-slate-500 mb-6">Enter your details to generate your confirmed entry pass.</p>
+
+          <form id="event-booking-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Full Name</label>
+              <input type="text" id="reg-name" required placeholder="e.g. Ahmad Dwiri" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium outline-none focus:border-[#0B1B3D]" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1">University Email</label>
+              <input type="email" id="reg-email" required placeholder="student@med.univ.edu" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium outline-none focus:border-[#0B1B3D]" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Academic Year</label>
+                <select id="reg-year" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-medium outline-none bg-white">
+                  <option value="4th Year">Fourth Year</option>
+                  <option value="5th Year">Fifth Year</option>
+                  <option value="6th Year">Sixth Year</option>
+                  <option value="3rd Year">Third Year</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Phone</label>
+                <input type="tel" id="reg-phone" required placeholder="+962 7..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium outline-none focus:border-[#0B1B3D]" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full btn-tgd-primary py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider mt-4">
+              Confirm Seat Reservation &rarr;
+            </button>
+          </form>
+        </div>
+
+        <!-- Ticket confirmation state (Inside modal) -->
+        <div id="reg-ticket-container" class="hidden text-center space-y-4 py-4">
+          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h4 class="text-xl font-extrabold text-[#0B1B3D]">Registration Confirmed!</h4>
+          
+          <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl text-left text-xs space-y-1.5">
+            <div class="flex justify-between">
+              <span class="text-slate-500">Attendee:</span>
+              <span class="font-bold text-slate-800" id="ticket-attendee-name">Ahmad</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Pass Code:</span>
+              <span class="font-mono font-bold text-teal-700" id="ticket-pass-code">TGD-EVT-9821</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Status:</span>
+              <span class="text-emerald-600 font-bold">Confirmed Seat</span>
+            </div>
+          </div>
+
+          <button onclick="closeRegModal()" class="w-full btn-tgd-primary py-2.5 rounded-xl text-xs font-bold uppercase">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="tgd-footer"></footer>
+
+  <script src="assets/js/tgd-i18n.js"></script>
+  <script src="assets/js/tgd-data.js"></script>
+  <script src="assets/js/tgd-core.js"></script>
+  <script>
+    let currentEvent = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const evtId = urlParams.get('id') || 'evt-201';
+
+      if (!window.tgdStore) return;
+      currentEvent = window.tgdStore.getEventById(evtId) || window.tgdStore.getEvents()[0];
+
+      if (!currentEvent) return;
+
+      document.title = `${currentEvent.title} | TGD Events`;
+      document.getElementById('breadcrumb-event-title').textContent = currentEvent.title;
+      document.getElementById('event-cat-badge').textContent = currentEvent.category;
+      document.getElementById('event-title').textContent = currentEvent.title;
+      document.getElementById('event-cover-img').src = currentEvent.image;
+      document.getElementById('event-description').textContent = currentEvent.description;
+      document.getElementById('event-speaker-name').textContent = currentEvent.speaker;
+
+      document.getElementById('sidebar-event-date').textContent = currentEvent.date;
+      document.getElementById('sidebar-event-time').textContent = currentEvent.time;
+      document.getElementById('sidebar-event-location').textContent = currentEvent.location;
+      document.getElementById('sidebar-seats-count').textContent = `${currentEvent.registeredCount} / ${currentEvent.capacity}`;
+      document.getElementById('sidebar-capacity-bar').style.width = `${(currentEvent.registeredCount / currentEvent.capacity) * 100}%`;
+
+      // Agenda
+      const agendaContainer = document.getElementById('event-agenda-list');
+      if (currentEvent.agenda && currentEvent.agenda.length > 0) {
+        agendaContainer.innerHTML = currentEvent.agenda.map((ag, idx) => `
+          <div class="relative pl-6">
+            <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-teal-500 border-2 border-white"></div>
+            <div class="text-xs font-bold text-teal-700">${ag.time}</div>
+            <div class="text-sm font-semibold text-slate-800 mt-0.5">${ag.topic}</div>
+          </div>
+        `).join('');
+      } else {
+        agendaContainer.innerHTML = `<p class="text-xs text-slate-500">Agenda details will be emailed to registered candidates 48h before the event.</p>`;
+      }
+
+      // Modal Triggers
+      document.getElementById('open-register-modal-btn').addEventListener('click', () => {
+        document.getElementById('event-reg-modal').classList.remove('hidden');
+      });
+
+      document.getElementById('event-booking-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('reg-name').value;
+        window.tgdStore.registerForEvent(currentEvent.id);
+
+        document.getElementById('reg-form-container').classList.add('hidden');
+        document.getElementById('reg-ticket-container').classList.remove('hidden');
+        document.getElementById('ticket-attendee-name').textContent = name;
+        document.getElementById('ticket-pass-code').textContent = `TGD-PASS-${Math.floor(1000 + Math.random() * 9000)}`;
+
+        // Update sidebar count
+        currentEvent.registeredCount += 1;
+        document.getElementById('sidebar-seats-count').textContent = `${currentEvent.registeredCount} / ${currentEvent.capacity}`;
+        document.getElementById('sidebar-capacity-bar').style.width = `${(currentEvent.registeredCount / currentEvent.capacity) * 100}%`;
+
+        window.tgdToast('Seat confirmed! See you at the session.', 'success');
+      });
+    });
+
+    window.closeRegModal = function() {
+      document.getElementById('event-reg-modal').classList.add('hidden');
+    };
+  </script>
+</body>
+</html>
+

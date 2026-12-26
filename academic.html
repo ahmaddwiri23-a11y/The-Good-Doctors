@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Hub | TGD “ The Good Doctors Medical Library</title>
+  <!-- Open Graph & Twitter Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Academic Hub | TGD “ The Good Doctors Medical Library" />
+  <meta property="og:description" content="Structured academic medical platform: verified high-yield lecture summaries, OSCE stations, clinical cases, and question banks for Years 2 through 6." />
+  <meta property="og:url" content="https://tgd2026.netlify.app/academic" />
+  <!-- TODO: replace og:image with dedicated 1200x630 TGD social share image -->
+  <meta property="og:image" content="https://tgd2026.netlify.app/assets/images/tgd-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Academic Hub | TGD “ The Good Doctors Medical Library" />
+  <meta name="twitter:description" content="Structured academic medical platform: verified high-yield lecture summaries, OSCE stations, clinical cases, and question banks for Years 2 through 6." />
+  <meta name="twitter:image" content="https://tgd2026.netlify.app/assets/images/tgd-logo.png" />
+  <meta name="description" content="Structured academic medical platform: verified high-yield lecture summaries, OSCE stations, clinical cases, and question banks for Years 2 through 6." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tgd-theme.css" />
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-[#4B6B94] selection:text-white">
+
+  <!-- Header -->
+  <header id="tgd-header"></header>
+
+  <main>
+    <!-- Breadcrumb -->
+    <div class="bg-slate-50 border-b border-slate-200 py-3">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="tgd-breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <span class="text-[#0B1B3D] font-bold">Academic Hub</span>
+        </nav>
+      </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="py-14 bg-gradient-to-b from-slate-50 via-white to-white border-b border-slate-200 relative overflow-hidden">
+      <div class="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-3xl">
+          <span class="badge-pill bg-blue-100 text-[#0B1B3D] border border-blue-200 mb-3">Academic Excellence Engine</span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-[#0B1B3D] tracking-tight">
+            The Medical Student Academic Platform
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+            Welcome to the central academic repository of The Good Doctors. Structured by year, course, and clinical rotation—meticulously curated by top-ranking students and vetted against gold-standard international textbooks.
+          </p>
+        </div>
+
+        <!-- Academic Search & Discovery Bar -->
+        <div class="mt-10 bg-white p-4 sm:p-5 rounded-2xl shadow-lg border border-slate-200">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+            
+            <!-- Text Query -->
+            <div class="md:col-span-5 relative">
+              <input 
+                type="text" 
+                id="academic-search-input" 
+                placeholder="Search by topic (e.g. Aortic Stenosis, Inflammation, ATLS, CTG)..." 
+                class="w-full pl-10 pr-4 py-3 text-sm rounded-xl border border-slate-300 focus:border-[#0B1B3D] focus:ring-2 focus:ring-[#0B1B3D]/10 outline-none font-medium"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+
+            <!-- Track Dropdown -->
+            <div class="md:col-span-3">
+              <select id="academic-year-filter" class="w-full py-3 px-3 text-sm rounded-xl border border-slate-300 focus:border-[#0B1B3D] outline-none font-medium bg-white text-slate-700">
+                <option value="all">All Curriculum Tracks</option>
+                <option value="pre-clinical">Pre-Clinical (السنوات ما قبل السريرية)</option>
+                <option value="clinical">Clinical (السنوات السريرية)</option>
+              </select>
+            </div>
+
+            <!-- Resource Type Dropdown -->
+            <div class="md:col-span-3">
+              <select id="academic-type-filter" class="w-full py-3 px-3 text-sm rounded-xl border border-slate-300 focus:border-[#0B1B3D] outline-none font-medium bg-white text-slate-700">
+                <option value="all">All Material Types</option>
+                <option value="OSCE Guide">OSCE Guides & Checklists</option>
+                <option value="Lecture Summary">Lecture Summaries</option>
+                <option value="High-Yield Notes">High-Yield Notes</option>
+                <option value="Clinical Guide">Clinical Guides</option>
+                <option value="Question Bank">Question Banks & MCQs</option>
+                <option value="Comprehensive Summary">Comprehensive Summaries</option>
+              </select>
+            </div>
+
+            <!-- Clear Button -->
+            <div class="md:col-span-1">
+              <button id="academic-reset-btn" class="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs transition" title="Reset Filters">
+                Reset
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: PRE-CLINICAL & CLINICAL CURRICULUM TRACKS -->
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-teal-600 block mb-1">Curriculum Structure</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B1B3D]">Select Your Medical Phase</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Organized into Pre-Clinical (Basic Sciences &amp; Systems) and Clinical (Major &amp; Minor Rotations + OSCE).</p>
+          </div>
+        </div>
+
+        <div id="academic-years-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1.5: INTEGRATED YOUTUBE PLAYLISTS BY ACADEMIC SUBJECT -->
+    <section class="py-16 bg-slate-900 text-white border-t border-slate-800" id="academic-playlists-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold uppercase tracking-wider mb-2">
+              <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+              <span>In-Platform YouTube Course Playlists</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+              Structured Subject Video Playlists
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
+              Select an academic subject tab below to browse its dedicated YouTube playlist and watch lectures directly inside the platform without leaving.
+            </p>
+          </div>
+          <div class="text-xs text-slate-400 font-mono">
+            Source: <span class="text-rose-400 font-bold">@thegooddoctors-tgd</span>
+          </div>
+        </div>
+
+        <!-- Subject Playlist Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-4 scrollbar-none mb-6" id="academic-playlist-tabs">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- Embedded Player + Playlist Queue -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-black shadow-2xl border border-slate-800">
+              <iframe
+                id="hub-playlist-player"
+                src="https://www.youtube.com/embed/qREqJ5q9V4A?rel=0"
+                class="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-rose-600 text-white" id="hub-video-subject-badge">Internal Medicine</span>
+                <h3 class="text-base sm:text-lg font-bold text-white mt-1.5" id="hub-video-title">
+                  Gastroenterology: Clinical Approach to Liver Cirrhosis & Portal HTN
+                </h3>
+                <div class="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-2">
+                  <span id="hub-video-lecturer">TGD Clinical Board</span>
+                  <span>&bull;</span>
+                  <span id="hub-video-duration">48:20</span>
+                  <span>&bull;</span>
+                  <span id="hub-video-views" class="text-rose-400 font-semibold">4,280 views</span>
+                </div>
+              </div>
+              <a href="/media" class="shrink-0 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white border border-white/15 transition">
+                Full Media Hub &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-white/5 rounded-2xl border border-white/10 p-5 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10">
+              <h4 class="font-bold text-sm text-white" id="hub-playlist-name">Course Playlist</h4>
+              <span class="text-xs font-mono text-teal-400" id="hub-playlist-meta">0 Videos</span>
+            </div>
+            <div class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1 scrollbar-none" id="hub-playlist-queue">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: LIVE RESOURCE DIRECTORY & SEARCH RESULTS -->
+    <section class="py-16 bg-slate-50 border-t border-slate-200" id="resource-library-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-[#0B1B3D]" id="resource-library-heading">Curated High-Yield Resources</h2>
+            <p class="text-xs text-slate-500 mt-0.5" id="resource-library-subtitle">Instant access to verified study material</p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span id="resource-count-tag" class="text-xs font-bold bg-white border border-slate-200 px-3 py-1.5 rounded-lg text-slate-700 shadow-sm">
+              Showing All
+            </span>
+          </div>
+        </div>
+
+        <!-- Resources Cards Grid -->
+        <div id="resources-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty state -->
+        <div id="academic-empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
+          <svg class="w-12 h-12 text-slate-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <h3 class="text-base font-bold text-slate-700">No resources match your filters</h3>
+          <p class="text-xs text-slate-500 mt-1">Try resetting the academic year, changing search keywords, or selecting another material type.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: STUDENT CONTRIBUTION CALLOUT -->
+    <section class="py-16 bg-white border-t border-slate-200">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        </div>
+        <h3 class="text-2xl font-bold text-[#0B1B3D]">Have an Outstanding Medical Summary?</h3>
+        <p class="text-sm text-slate-600 mt-2 max-w-xl mx-auto">
+          Share your high-yield summaries, mind maps, or clinical flashcards with over 4,500 peers across medical faculties. Every approved contributor receives verified academic attribution and certificate.
+        </p>
+        <div class="mt-6 flex justify-center gap-4">
+          <a href="/join" class="btn-tgd-primary px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider">
+            Join Academic Review Committee &rarr;
+          </a>
+          <a href="/contact" class="btn-tgd-accent px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider">
+            Submit Material via Contact &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="tgd-footer"></footer>
+
+  <script src="assets/js/tgd-i18n.js"></script>
+  <script src="assets/js/tgd-data.js"></script>
+  <script src="assets/js/tgd-core.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Render 5 Academic Years
+      const yearsContainer = document.getElementById('academic-years-grid');
+      if (yearsContainer && window.tgdStore) {
+        const years = window.tgdStore.getYears();
+        yearsContainer.innerHTML = years.map(y => {
+          const resCount = window.tgdStore.getResourcesByYear(y.id).length || y.subjects.length;
+          return `
+          <div class="tgd-card bg-white rounded-2xl p-6 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="badge-pill bg-slate-100 text-[#0B1B3D] border border-slate-200">${y.tier}</span>
+                <span class="text-xs font-bold text-teal-700">${y.subjects.length} Courses &bull; ${resCount}+ Guides</span>
+              </div>
+              <h3 class="text-xl font-bold text-[#0B1B3D] group-hover:text-[#4B6B94] transition">
+                <a href="/academic-year?track=${y.id}">${y.name} <span class="text-sm font-semibold text-teal-700">(${y.nameAr})</span></a>
+              </h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${y.description}</p>
+              
+              <div class="mt-4 pt-3 border-t border-slate-100">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Included Subjects &amp; Systems:</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${y.subjects.slice(0, 6).map(s => `
+                    <span class="text-[11px] bg-slate-50 text-slate-700 px-2 py-0.5 rounded border border-slate-200">${typeof s === 'string' ? s : s.name}</span>
+                  `).join('')}
+                  ${y.subjects.length > 6 ? `<span class="text-[11px] text-slate-400 font-semibold self-center">+${y.subjects.length - 6} more</span>` : ''}
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100">
+              <a href="/academic-year?track=${y.id}" class="w-full btn-tgd-primary py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
+                <span>Open ${y.shortName} Portal</span> &rarr;
+              </a>
+            </div>
+          </div>
+        `;
+        }).join('');
+      }
+
+      // 1.5 Render YouTube Subject Playlists Hub
+      const playlistTabsEl = document.getElementById('academic-playlist-tabs');
+      const playlistQueueEl = document.getElementById('hub-playlist-queue');
+      if (playlistTabsEl && playlistQueueEl && window.tgdStore) {
+        const playlists = window.tgdStore.getAcademicPlaylists();
+        let activePlIdx = 0;
+
+        function setHubVideo(pl, vid) {
+          document.getElementById('hub-playlist-player').src = `https://www.youtube.com/embed/${vid.youtubeId}?rel=0`;
+          document.getElementById('hub-video-subject-badge').textContent = pl.subjectName;
+          document.getElementById('hub-video-title').textContent = vid.title;
+          document.getElementById('hub-video-lecturer').textContent = vid.lecturer;
+          document.getElementById('hub-video-duration').textContent = vid.duration;
+          document.getElementById('hub-video-views').textContent = `${vid.views} views`;
+        }
+
+        function renderHubPlaylist(idx) {
+          activePlIdx = idx;
+          const pl = playlists[idx];
+          if (!pl) return;
+
+          // Update tabs
+          playlistTabsEl.innerHTML = playlists.map((p, i) => `
+            <button onclick="selectHubPlaylist(${i})" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${i === idx ? 'bg-rose-600 text-white shadow-md' : 'bg-white/10 text-slate-300 hover:bg-white/20 border border-white/10'}">
+              ${p.subjectName}
+            </button>
+          `).join('');
+
+          document.getElementById('hub-playlist-name').textContent = pl.playlistTitle;
+          document.getElementById('hub-playlist-meta').textContent = `${pl.totalVideos} Videos • ${pl.totalViews} Views`;
+
+          if (pl.videos && pl.videos.length > 0) {
+            setHubVideo(pl, pl.videos[0]);
+            playlistQueueEl.innerHTML = pl.videos.map((v, vIdx) => `
+              <div onclick="selectHubVideo(${idx}, ${vIdx})" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 border ${vIdx === 0 ? 'border-rose-500/50 bg-white/10' : 'border-white/5'} transition cursor-pointer flex items-center gap-3">
+                <div class="relative w-20 h-14 rounded-lg overflow-hidden bg-black shrink-0 border border-white/10">
+                  <img src="${v.thumbnail}" alt="${v.title}" class="w-full h-full object-cover" />
+                  <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-white fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-white line-clamp-2">${v.title}</div>
+                  <div class="text-[11px] text-slate-400 mt-1">${v.duration} &bull; ${v.lecturer}</div>
+                </div>
+              </div>
+            `).join('');
+          }
+        }
+
+        window.selectHubPlaylist = function(idx) {
+          renderHubPlaylist(idx);
+        };
+
+        window.selectHubVideo = function(plIdx, vIdx) {
+          const pl = playlists[plIdx];
+          if (pl && pl.videos[vIdx]) {
+            setHubVideo(pl, pl.videos[vIdx]);
+            document.getElementById('hub-playlist-player').src = `https://www.youtube.com/embed/${pl.videos[vIdx].youtubeId}?autoplay=1&rel=0`;
+            window.tgdToast(`Playing: ${pl.videos[vIdx].title}`, 'info');
+          }
+        };
+
+        renderHubPlaylist(0);
+      }
+
+      // 2. Resource Library Filter Logic
+      const searchInput = document.getElementById('academic-search-input');
+      const yearFilter = document.getElementById('academic-year-filter');
+      const typeFilter = document.getElementById('academic-type-filter');
+      const resetBtn = document.getElementById('academic-reset-btn');
+      const countTag = document.getElementById('resource-count-tag');
+      const resGrid = document.getElementById('resources-cards-grid');
+      const emptyState = document.getElementById('academic-empty-state');
+
+      // Preselect if user preferred year set
+      const prefYear = window.tgdStore.getUserYear ? window.tgdStore.getUserYear() : 'all';
+      if (prefYear && prefYear !== 'all') {
+        yearFilter.value = prefYear;
+      }
+
+      function filterResources() {
+        const query = searchInput.value.trim().toLowerCase();
+        const selYear = yearFilter.value;
+        const selType = typeFilter.value;
+
+        const all = window.tgdStore.getResources();
+        const filtered = all.filter(r => {
+          const rTrack = window.tgdStore.mapToTrack(r.academicYearId || r.yearId);
+          const matchYear = (selYear === 'all') || (rTrack === selYear);
+          const matchType = (selType === 'all') || (r.type === selType);
+          const matchQuery = !query || 
+            r.title.toLowerCase().includes(query) ||
+            r.subject.toLowerCase().includes(query) ||
+            r.description.toLowerCase().includes(query) ||
+            (r.tags && r.tags.some(t => t.toLowerCase().includes(query)));
+          return matchYear && matchType && matchQuery;
+        });
+
+        countTag.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'Resource' : 'Resources'}`;
+
+        if (filtered.length === 0) {
+          resGrid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+          resGrid.innerHTML = filtered.map(r => `
+            <div class="tgd-card bg-white rounded-2xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="badge-pill bg-blue-50 text-[#0B1B3D] border border-blue-200">${r.yearName}</span>
+                  <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">${r.type}</span>
+                </div>
+                <h3 class="text-base font-bold text-[#0B1B3D] line-clamp-2 hover:text-[#4B6B94] transition">
+                  <a href="/academic-resource?id=${r.id}">${r.title}</a>
+                </h3>
+                <p class="text-xs text-slate-500 mt-2 line-clamp-2 leading-relaxed">${r.description}</p>
+                
+                <div class="mt-4 flex items-center gap-3 text-[11px] text-slate-400">
+                  <span>${r.format}</span> &bull; 
+                  <span>${r.pages} Pages</span> &bull; 
+                  <span>${r.fileSize}</span>
+                </div>
+              </div>
+
+              <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span class="text-slate-500 font-medium">${r.subject}</span>
+                <a href="/academic-resource?id=${r.id}" class="font-bold text-[#4B6B94] hover:text-[#0B1B3D] flex items-center gap-1">
+                  <span>View Details</span> &rarr;
+                </a>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      searchInput.addEventListener('input', filterResources);
+      yearFilter.addEventListener('change', filterResources);
+      typeFilter.addEventListener('change', filterResources);
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        yearFilter.value = 'all';
+        typeFilter.value = 'all';
+        filterResources();
+      });
+
+      // Hook up global preference listener
+      window.onYearPreferenceChange = function(newYear) {
+        yearFilter.value = newYear;
+        filterResources();
+      };
+
+      filterResources();
+    });
+  </script>
+</body>
+</html>
+

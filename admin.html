@@ -1,0 +1,2859 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Admin Portal | TGD – The Good Doctors</title>
+  <meta name="description" content="Administration portal for TGD – The Good Doctors. Manage academic resources, publish news, track events, review membership applications, sync YouTube videos, and review AI extracted annual report activities." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+  <link rel="stylesheet" href="assets/css/tgd-theme.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-[#4B6B94] selection:text-white">
+
+  <!-- Header -->
+  <header id="tgd-header"></header>
+
+  <main class="min-h-screen py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- AUTHENTICATION GATE SCREEN (Protected Admin Access) -->
+      <div id="admin-login-gate" class="max-w-md mx-auto my-12 bg-white p-8 rounded-3xl border border-slate-200 shadow-xl text-center space-y-6">
+        <div class="w-16 h-16 rounded-2xl bg-[#0B1B3D] text-white flex items-center justify-center mx-auto shadow-md">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+
+        <div>
+          <span class="badge-pill bg-slate-100 text-[#0B1B3D] border border-slate-200 mb-2">Role-Based Access</span>
+          <h2 class="text-2xl font-extrabold text-[#0B1B3D]">TGD Administrative Portal</h2>
+          <p class="text-xs text-slate-500 mt-1">Enter your committee access code (Executive, Media, Academic, or Community).</p>
+        </div>
+
+        <form id="admin-auth-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 text-left mb-1">Committee Access Code</label>
+            <input type="password" id="admin-access-code" required placeholder="Enter your access code..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium outline-none focus:border-[#0B1B3D]" />
+          </div>
+
+          <button type="submit" class="w-full btn-tgd-primary py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider">
+            Verify Access Code &rarr;
+          </button>
+        </form>
+      </div>
+
+      <!-- AUTHENTICATED ADMIN DASHBOARD -->
+      <div id="admin-dashboard-view" class="hidden space-y-8">
+        
+        <!-- Top Action Bar -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="p-3 bg-[#0B1B3D] text-white rounded-2xl">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700" id="active-role-badge">Authenticated Session</span>
+              </div>
+              <h1 class="text-2xl font-extrabold text-[#0B1B3D]">TGD Control Center & Content Management</h1>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button id="btn-export-backup" onclick="exportSiteBackup()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition">
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span>Export JSON Backup</span>
+            </button>
+            <button onclick="adminLogout()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-xs font-bold text-slate-600 transition">
+              Lock & Exit
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-6 gap-4" id="admin-kpi-grid">
+          <div class="admin-kpi-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm" data-kpi-tab="tab-reports-staging">
+            <span class="text-[11px] font-bold uppercase text-slate-400">Reports & Staged</span>
+            <div class="text-2xl font-black text-teal-700 mt-1" id="kpi-staged-count">3</div>
+            <div class="text-[11px] text-teal-600 font-semibold mt-0.5">Awaiting Review</div>
+          </div>
+
+          <div class="admin-kpi-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm" data-kpi-tab="tab-youtube">
+            <span class="text-[11px] font-bold uppercase text-slate-400">YouTube Videos</span>
+            <div class="text-2xl font-black text-rose-600 mt-1" id="kpi-videos-count">6</div>
+            <div class="text-[11px] text-rose-700 font-semibold mt-0.5">@thegooddoctors-tgd</div>
+          </div>
+
+          <div class="admin-kpi-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm" data-kpi-tab="tab-resources">
+            <span class="text-[11px] font-bold uppercase text-slate-400">Academic Resources</span>
+            <div class="text-2xl font-black text-[#0B1B3D] mt-1" id="kpi-resources-count">10</div>
+            <div class="text-[11px] text-slate-500 font-semibold mt-0.5">Pre-Clinical &amp; Clinical</div>
+          </div>
+
+          <div class="admin-kpi-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm" data-kpi-tab="tab-news">
+            <span class="text-[11px] font-bold uppercase text-slate-400">Published Activities</span>
+            <div class="text-2xl font-black text-indigo-700 mt-1" id="kpi-news-count">5</div>
+            <div class="text-[11px] text-indigo-600 font-semibold mt-0.5">Live on Platform</div>
+          </div>
+
+          <div class="admin-kpi-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm" data-kpi-tab="tab-events">
+            <span class="text-[11px] font-bold uppercase text-slate-400">Upcoming Events</span>
+            <div class="text-2xl font-black text-amber-600 mt-1" id="kpi-events-count">4</div>
+            <div class="text-[11px] text-amber-700 font-semibold mt-0.5">Workshops & Mock OSCE</div>
+          </div>
+
+          <div class="admin-kpi-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm" data-kpi-tab="tab-applications">
+            <span class="text-[11px] font-bold uppercase text-slate-400">Applications</span>
+            <div class="text-2xl font-black text-emerald-600 mt-1" id="kpi-apps-count">2</div>
+            <div class="text-[11px] text-emerald-700 font-semibold mt-0.5">Candidates Logged</div>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs for Dashboard -->
+        <div class="flex items-center gap-2 border-b border-slate-200 overflow-x-auto pb-1 scrollbar-none" id="admin-tabs">
+          <button class="admin-tab-btn active px-5 py-3 font-bold text-xs rounded-t-xl transition border-b-2 border-teal-600 bg-white text-teal-800 shadow-sm whitespace-nowrap flex items-center gap-2" data-tab="tab-reports-staging">
+            <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>Annual Reports & AI Staging (<span id="tab-count-staged">3</span>)</span>
+          </button>
+          <button class="admin-tab-btn px-5 py-3 font-bold text-xs rounded-t-xl transition text-slate-600 hover:text-slate-900 whitespace-nowrap flex items-center gap-2" data-tab="tab-youtube">
+            <svg class="w-4 h-4 text-rose-600" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+            <span>YouTube Media Hub & Sync</span>
+          </button>
+          <button class="admin-tab-btn px-5 py-3 font-bold text-xs rounded-t-xl transition text-slate-600 hover:text-slate-900 whitespace-nowrap" data-tab="tab-applications">
+            Membership Applications (<span id="tab-count-apps">2</span>)
+          </button>
+          <button class="admin-tab-btn px-5 py-3 font-bold text-xs rounded-t-xl transition text-slate-600 hover:text-slate-900 whitespace-nowrap" data-tab="tab-resources">
+            Academic Resources & Q&amp;A Banks
+          </button>
+          <button class="admin-tab-btn px-5 py-3 font-bold text-xs rounded-t-xl transition text-slate-600 hover:text-slate-900 whitespace-nowrap flex items-center gap-1.5" data-tab="tab-team">
+            <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>Team &amp; Leadership (<span id="tab-count-team">9</span>)</span>
+          </button>
+          <button class="admin-tab-btn px-5 py-3 font-bold text-xs rounded-t-xl transition text-slate-600 hover:text-slate-900 whitespace-nowrap" data-tab="tab-news">
+            News & Activities
+          </button>
+          <button class="admin-tab-btn px-5 py-3 font-bold text-xs rounded-t-xl transition text-slate-600 hover:text-slate-900 whitespace-nowrap" data-tab="tab-events">
+            Events & Workshops
+          </button>
+          <button class="admin-tab-btn px-5 py-3 font-bold text-xs rounded-t-xl transition text-slate-600 hover:text-slate-900 whitespace-nowrap" data-tab="tab-system">
+            Deployment & Database
+          </button>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 1: ANNUAL REPORTS & SMART AI EXTRACTION -->
+        <!-- ========================================== -->
+        <div id="tab-reports-staging" class="admin-tab-content space-y-6">
+          
+          <!-- PDF Upload & AI Extraction Banner -->
+          <div class="bg-gradient-to-br from-[#0B1B3D] to-[#16284F] text-white p-6 sm:p-8 rounded-3xl shadow-lg border border-slate-700 relative overflow-hidden">
+            <div class="max-w-3xl space-y-3 relative z-10">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30 text-xs font-bold">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <span>Smart Annual Report Content Extractor</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white">
+                Upload Annual Report PDF & Transform Into Activities
+              </h3>
+              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                Upload your official annual report PDF. Our smart engine analyzes the document, extracts activities, dates, statistics, locations, and outcomes, and places them into your <strong>Staging Review Dashboard</strong> for your approval before publishing.
+              </p>
+            </div>
+
+            <!-- Upload Area & Triggers -->
+            <div class="mt-6 pt-6 border-t border-white/10 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+              <div class="md:col-span-8">
+                <label for="report-pdf-file" class="block w-full border-2 border-dashed border-teal-400/40 hover:border-teal-400 bg-white/5 hover:bg-white/10 rounded-2xl p-6 text-center cursor-pointer transition">
+                  <svg class="w-8 h-8 text-teal-300 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                  <span class="text-xs font-bold text-white block">Click to select Annual Report PDF or drop file here</span>
+                  <span class="text-[11px] text-slate-400 block mt-1">Accepts .pdf files up to 50 MB. Currently linked: <strong class="text-teal-300">TGD_Annual_Newsletter_Year5_2026_v8.pdf</strong></span>
+                  <input type="file" id="report-pdf-file" accept=".pdf" class="hidden" onchange="handleReportFileUpload(event)" />
+                </label>
+              </div>
+
+              <div class="md:col-span-4 flex flex-col gap-2.5">
+                <button onclick="triggerSmartExtraction()" id="btn-run-ai-extract" class="w-full py-3.5 px-4 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-900 font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                  <span>Analyze & Extract Report</span>
+                </button>
+                <a href="reports.html" target="_blank" class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider text-center border border-white/20 transition">
+                  Open Public Reports Archive &rarr;
+                </a>
+              </div>
+            </div>
+
+            <!-- Simulated Analysis Progress Indicator (Hidden initially) -->
+            <div id="ai-extract-progress" class="hidden mt-4 p-4 rounded-xl bg-white/10 border border-teal-400/30 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-teal-300" id="ai-progress-step">Analyzing PDF Pages (1 to 24)...</span>
+                <span class="font-mono text-white" id="ai-progress-pct">0%</span>
+              </div>
+              <div class="w-full h-2 bg-white/20 rounded-full overflow-hidden">
+                <div id="ai-progress-bar" class="h-full bg-teal-400 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Staging Review Dashboard Container -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+              <div>
+                <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200 mb-1">
+                  <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                  <span>Verification Guarantee: No Auto-Publish</span>
+                </div>
+                <h3 class="text-xl font-extrabold text-[#0B1B3D]">Extracted Activities Review Queue</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Edit, approve, reject, or publish each activity before it goes live on the platform.</p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button onclick="batchPublishApproved()" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Publish All Approved</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Staging Filter Pills -->
+            <div class="flex items-center gap-2 text-xs">
+              <span class="text-slate-400 font-bold uppercase mr-1">Filter:</span>
+              <button onclick="filterStaging('all')" id="filter-stg-all" class="px-3 py-1.5 rounded-lg bg-[#0B1B3D] text-white font-bold">All (<span id="stg-count-all">0</span>)</button>
+              <button onclick="filterStaging('pending')" id="filter-stg-pending" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200">Pending Review (<span id="stg-count-pending">0</span>)</button>
+              <button onclick="filterStaging('published')" id="filter-stg-published" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200">Published (<span id="stg-count-published">0</span>)</button>
+              <button onclick="filterStaging('rejected')" id="filter-stg-rejected" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200">Rejected (<span id="stg-count-rejected">0</span>)</button>
+            </div>
+
+            <!-- Staged Items List -->
+            <div id="staging-items-container" class="space-y-4">
+              <!-- Injected via JavaScript -->
+            </div>
+          </div>
+
+          <!-- Official Document Archives List -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+            <h4 class="font-extrabold text-base text-[#0B1B3D] mb-4">Official Preserved Annual Report Documents</h4>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center font-bold">
+                  PDF
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-slate-900">TGD_Annual_Newsletter_Year5_2026_v8.pdf</div>
+                  <div class="text-xs text-slate-500">24 Pages • 18.5 MB • 36 Activities Extracted • Published Nov 2026</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="assets/docs/TGD_Annual_Newsletter_Year5_2026_v8.pdf" target="_blank" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-100">View In Browser</a>
+                <a href="assets/docs/TGD_Annual_Newsletter_Year5_2026_v8.pdf" download class="px-3 py-1.5 rounded-lg bg-[#0B1B3D] text-white text-xs font-bold hover:bg-[#16284F]">Download PDF</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: YOUTUBE MEDIA HUB & AUTO-SYNC       -->
+        <!-- ========================================== -->
+        <div id="tab-youtube" class="admin-tab-content space-y-6 hidden">
+          
+          <!-- Channel Sync Banner -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-200">
+              <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-rose-600 text-white flex items-center justify-center font-black shadow-md">
+                  <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Connected Channel</span>
+                  </div>
+                  <h3 class="text-xl font-extrabold text-[#0B1B3D]">The Good Doctors (@thegooddoctors-TGD)</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">3.3K+ Subscribers • 1,090+ Lectures & Videos • +429,000 Views</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button onclick="syncYouTubeChannel()" id="btn-sync-yt" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-sm transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                  <span>Sync Latest Channel Videos</span>
+                </button>
+                <button onclick="openAddVideoModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition">
+                  <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                  <span>Add Video Manually</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- YouTube Data API v3 Config Accordion -->
+            <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
+              <div class="flex items-center justify-between cursor-pointer" onclick="toggleApiSettings()">
+                <div class="flex items-center gap-2 text-xs font-bold text-slate-700">
+                  <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <span>YouTube Data API v3 Configuration Settings</span>
+                </div>
+                <span id="api-toggle-indicator" class="text-xs text-slate-400 font-mono">▼ Configure</span>
+              </div>
+
+              <div id="api-settings-panel" class="hidden mt-4 pt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Google Cloud / YouTube API Key</label>
+                  <input type="password" id="yt-api-key" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-xs" />
+                  <span class="text-[10px] text-slate-400 mt-1 block">Optional: Leave blank to use automated channel feed sync.</span>
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Channel ID / Handle</label>
+                  <input type="text" id="yt-channel-id" value="@thegooddoctors-TGD" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-xs" />
+                  <span class="text-[10px] text-slate-400 mt-1 block">Official YouTube handle for The Good Doctors.</span>
+                </div>
+                <div class="sm:col-span-2 flex justify-end">
+                  <button onclick="saveYouTubeApiSettings()" class="btn-tgd-primary px-4 py-2 rounded-lg text-xs font-bold uppercase">Save Configuration</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subject Playlist Auto-Linker -->
+            <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-3">
+              <div>
+                <h4 class="font-extrabold text-sm text-[#0B1B3D]">Link YouTube Playlist to Academic Subject (Auto-Updating)</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">Any video you add to a linked YouTube playlist will automatically appear inside that subject on the Academic Platform.</p>
+              </div>
+              <form id="form-link-playlist" class="grid grid-cols-1 md:grid-cols-12 gap-3 text-xs items-end">
+                <div class="md:col-span-4">
+                  <label class="block font-bold uppercase text-slate-700 mb-1">Academic Subject *</label>
+                  <select id="yt-link-subject" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-medium outline-none">
+                    <!-- Populated via JS -->
+                  </select>
+                </div>
+                <div class="md:col-span-5">
+                  <label class="block font-bold uppercase text-slate-700 mb-1">YouTube Playlist URL or ID (PL...) *</label>
+                  <input type="text" id="yt-link-playlist-url" required placeholder="https://www.youtube.com/playlist?list=PL..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-mono text-xs outline-none" />
+                </div>
+                <div class="md:col-span-3">
+                  <button type="submit" class="w-full btn-tgd-primary py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider">
+                    Save Subject Playlist
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Videos Catalog Table -->
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="font-extrabold text-sm text-[#0B1B3D]">Videos In Media Hub (<span id="videos-catalog-count">0</span>)</h4>
+                <a href="media.html" target="_blank" class="text-xs font-bold text-rose-600 hover:underline">View Public Media Hub &rarr;</a>
+              </div>
+
+              <div id="admin-videos-table" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 3: APPLICATIONS MANAGER                -->
+        <!-- ========================================== -->
+        <div id="tab-applications" class="admin-tab-content space-y-6 hidden">
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-slate-200 gap-4">
+              <div>
+                <h3 class="text-xl font-extrabold text-[#0B1B3D]">Membership Candidates Review</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Real-time candidate submissions received from the public application form.</p>
+              </div>
+              <button onclick="exportApplicationsCsv()" class="btn-tgd-accent px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider">
+                Export to CSV
+              </button>
+            </div>
+
+            <!-- Applications List -->
+            <div id="admin-apps-list" class="divide-y divide-slate-100 mt-4">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 4: ACADEMIC RESOURCES                  -->
+        <!-- ========================================== -->
+        <div id="tab-resources" class="admin-tab-content space-y-6 hidden">
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-slate-200 gap-4">
+              <div>
+                <h3 class="text-xl font-extrabold text-[#0B1B3D]">Academic Library Management</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Add verified lecture summaries, OSCE stations, or edit current catalog.</p>
+              </div>
+              <button onclick="openAddResourceModal()" class="btn-tgd-primary px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                <span>Add Academic Resource</span>
+              </button>
+            </div>
+
+            <div id="admin-resources-table" class="mt-4 divide-y divide-slate-100">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+
+          <!-- INTERACTIVE Q&A QUESTION BANK UPLOADER & AI MEDICAL EXPLANATION ENGINE -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-5 border-b border-slate-200 gap-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded border border-teal-200">Intelligent Q&amp;A Bank</span>
+                  <span id="qbank-ai-status-badge" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">AI Key Not Configured</span>
+                </div>
+                <h3 class="text-xl font-extrabold text-[#0B1B3D] mt-1.5">Upload Question File (PDF / Word) &rarr; AI Explanations &amp; Interactive Quiz</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Extract questions, edit text/options/images, generate evidence-based medical explanations, verify references, approve, and publish.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" onclick="toggleQBankAiSettings()" class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
+                  ⚙ AI Engine Key
+                </button>
+                <button type="button" onclick="openManualQuestionModal()" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">
+                  + Create Question Manually
+                </button>
+              </div>
+            </div>
+
+            <!-- Collapsible AI Engine Config Panel -->
+            <div id="qbank-ai-settings-panel" class="hidden p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-end gap-3 text-xs">
+              <div class="flex-1 w-full">
+                <label class="block font-bold uppercase text-slate-700 mb-1">Gemini API Key (For Medical Explanations &amp; Image Analysis)</label>
+                <input type="password" id="qbank-gemini-key" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono text-xs outline-none" />
+                <span class="text-[10px] text-slate-500 mt-1 block">Stored locally in your browser. Powers evidence-based explanations, answer-key verification, and ECG/X-ray/slide analysis.</span>
+              </div>
+              <button type="button" onclick="saveQBankAiSettings()" class="btn-tgd-primary px-5 py-2.5 rounded-xl font-bold uppercase shrink-0">Save AI Key</button>
+            </div>
+
+            <form id="form-upload-quiz" class="grid grid-cols-1 md:grid-cols-12 gap-4 text-xs items-end">
+              <div class="md:col-span-3">
+                <label class="block font-bold uppercase text-slate-700 mb-1">Curriculum Track *</label>
+                <select id="quiz-upload-year" onchange="populateQuizSubjects()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium bg-white outline-none">
+                  <option value="pre-clinical">Pre-Clinical (السنوات ما قبل السريرية)</option>
+                  <option value="clinical" selected>Clinical (السنوات السريرية)</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block font-bold uppercase text-slate-700 mb-1">Subject / Course *</label>
+                <select id="quiz-upload-subject" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium bg-white outline-none">
+                  <!-- Populated via JS -->
+                </select>
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block font-bold uppercase text-slate-700 mb-1">Quiz / Bank Title *</label>
+                <input type="text" id="quiz-upload-title" required placeholder="e.g. Cardiology Midterm MCQs" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block font-bold uppercase text-slate-700 mb-1">Explanation Display Mode</label>
+                <select id="quiz-display-mode" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium bg-white outline-none">
+                  <option value="immediate">Immediately after each answer</option>
+                  <option value="after_completion">After completing all questions</option>
+                  <option value="after_submit">After clicking Submit &amp; Review</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-12">
+                <label class="block font-bold uppercase text-slate-700 mb-1">Question File (PDF or Word) *</label>
+                <input type="file" id="quiz-upload-file" accept=".pdf,.doc,.docx" required class="w-full text-xs text-slate-600 p-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0B1B3D] file:text-white hover:file:bg-[#16284F] cursor-pointer" />
+              </div>
+
+              <div id="quiz-parsed-preview-box" class="hidden md:col-span-12 bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-4 max-h-[680px] overflow-y-auto">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3 sticky top-0 bg-slate-50 z-10">
+                  <div>
+                    <span class="font-extrabold text-[#0B1B3D] text-xs block">Interactive Editable Question Preview</span>
+                    <span class="text-[11px] text-slate-500">Edit questions, attach medical images, generate AI explanations, verify flags, and approve before importing.</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btn-batch-ai-explain" onclick="batchGeneratePreviewAI()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+                      ✨ Generate AI Explanations (All)
+                    </button>
+                    <button type="button" onclick="approveAllPreviewQuestions()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                      ✓ Approve All
+                    </button>
+                  </div>
+                </div>
+                <div id="quiz-parsed-preview-list" class="space-y-4"></div>
+              </div>
+
+              <div class="md:col-span-12 flex items-center justify-between pt-2">
+                <span id="quiz-parse-preview" class="text-xs text-slate-500 font-medium">Supports PDF (.pdf) and Word (.docx / .doc) files. Explanations are optional and can be generated with AI.</span>
+                <button type="submit" class="btn-tgd-primary px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">
+                  Import to Central Bank &amp; Publish Quiz &rarr;
+                </button>
+              </div>
+            </form>
+
+            <div class="pt-4 border-t border-slate-200">
+              <h4 class="font-extrabold text-sm text-[#0B1B3D] mb-3">Published Interactive Question Banks (<span id="quizzes-catalog-count">0</span>)</h4>
+              <div id="admin-quizzes-table" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+
+            <!-- CENTRALIZED QUESTION DATABASE & VERSION CONTROL -->
+            <div class="pt-6 border-t border-slate-200 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h4 class="font-extrabold text-base text-[#0B1B3D]">Centralized Question Database &amp; Version History (<span id="central-qbank-count">0</span>)</h4>
+                  <p class="text-[11px] text-slate-500">Every edit preserves full revision history without altering past student quiz attempts.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <select id="central-qbank-status-filter" onchange="renderCentralQuestionBank()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white font-semibold outline-none">
+                    <option value="all">All Statuses</option>
+                    <option value="approved">Approved Only</option>
+                    <option value="pending_review">AI Pending Review</option>
+                    <option value="flagged">Flagged (Key / Image)</option>
+                  </select>
+                  <button type="button" id="btn-generate-quiz-from-bank" onclick="generateQuizFromSelectedBank()" class="px-3.5 py-1.5 rounded-xl bg-[#0B1B3D] hover:bg-[#16284F] text-white font-bold transition">
+                    Generate Quiz from Selected (0)
+                  </button>
+                </div>
+              </div>
+              <div id="admin-central-qbank-list" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden max-h-96 overflow-y-auto">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 4.5: TEAM & LEADERSHIP MANAGER         -->
+        <!-- ========================================== -->
+        <div id="tab-team" class="admin-tab-content space-y-6 hidden">
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-slate-200 gap-4">
+              <div>
+                <h3 class="text-xl font-extrabold text-[#0B1B3D]">Team &amp; Leadership Structure Manager</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Add, edit, remove, and reorder members across Governance, Directors, Managers, and Admins.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="team.html" target="_blank" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
+                  View Team Page &rarr;
+                </a>
+                <button onclick="openTeamModal()" class="btn-tgd-primary px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                  <span>Add Team Member</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="admin-team-sections" class="space-y-8">
+              <!-- Populated via JS grouped by Governance, Directors, Managers, Admins -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 5: NEWS & ACTIVITIES                   -->
+        <!-- ========================================== -->
+        <div id="tab-news" class="admin-tab-content space-y-6 hidden">
+
+          <!-- HOMEPAGE POPUP ANNOUNCEMENT / TEXT BAR CONTROLLER (Executive & Community) -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-5 border-b border-slate-200 gap-4">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded border border-teal-200">Popup Announcement / Text Bar</span>
+                <h3 class="text-xl font-extrabold text-[#0B1B3D] mt-1">Homepage Popup Alert &amp; Announcement Manager</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Add a news alert with an optional image. It will appear as a dismissible popup window when visitors open the homepage (not on the top moving strip).</p>
+              </div>
+              <a href="index.html" target="_blank" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 transition shrink-0">
+                Preview Popup on Home &rarr;
+              </a>
+            </div>
+
+            <!-- Add Custom Popup Announcement with Category Dropdown, Calendar Date Picker, Destination Page & Image Upload -->
+            <form id="form-add-ticker" class="grid grid-cols-1 md:grid-cols-12 gap-3 text-xs items-end bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              <div class="md:col-span-6">
+                <label class="block font-bold uppercase text-slate-700 mb-1">Announcement Text / Headline *</label>
+                <input type="text" id="ticker-custom-title" required placeholder="مثال: فتح باب التطوع في الحملة الطبية الميدانية..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-medium outline-none focus:border-[#0B1B3D]" />
+              </div>
+              <div class="md:col-span-3">
+                <label class="block font-bold uppercase text-slate-700 mb-1">Category *</label>
+                <select id="ticker-custom-category" onchange="syncTickerDestinationByCategory()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-medium outline-none focus:border-[#0B1B3D]">
+                  <option value="Volunteering Opportunity">Volunteering Opportunity (فرصة تطوع)</option>
+                  <option value="Activity & Campaign">Activity &amp; Campaign (نشاط أو حملة)</option>
+                  <option value="Workshop & Event">Workshop &amp; Event (ورشة أو فعالية)</option>
+                  <option value="Academic & Lectures">Academic &amp; Lectures (محاضرات وتلاخيص)</option>
+                  <option value="Interactive Quiz">Interactive Quiz (اختبار تفاعلي)</option>
+                  <option value="Membership & Join">Membership &amp; Join (انضمام للمبادرة)</option>
+                  <option value="Media & YouTube">Media &amp; YouTube (فيديو وإعلام)</option>
+                  <option value="General Announcement">General Announcement (إعلان عام)</option>
+                </select>
+              </div>
+              <div class="md:col-span-3">
+                <label class="block font-bold uppercase text-slate-700 mb-1">Date (Calendar) *</label>
+                <input type="date" id="ticker-custom-date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-medium outline-none focus:border-[#0B1B3D]" />
+              </div>
+
+              <div class="md:col-span-5">
+                <label class="block font-bold uppercase text-slate-700 mb-1">Destination Page ("View Details" opens) *</label>
+                <select id="ticker-custom-link" onchange="toggleTickerCustomUrl()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-medium outline-none focus:border-[#0B1B3D]">
+                  <option value="/join">Join TGD / Volunteering Registration (/join)</option>
+                  <option value="/events">Events &amp; Workshops Registration (/events)</option>
+                  <option value="/news">News &amp; Activities (/news)</option>
+                  <option value="/academic">Academic Hub (/academic)</option>
+                  <option value="/academic-year?track=pre-clinical">Pre-Clinical Subjects (/academic-year?track=pre-clinical)</option>
+                  <option value="/academic-year?track=clinical">Clinical Specialties (/academic-year?track=clinical)</option>
+                  <option value="/academic-year?track=clinical#quiz-section">Interactive Quizzes (/academic-year?track=clinical#quiz-section)</option>
+                  <option value="/media">Media &amp; YouTube Hub (/media)</option>
+                  <option value="/reports">Impact &amp; Achievements (/reports)</option>
+                  <option value="/team">Our Team (/team)</option>
+                  <option value="/contact">Contact Us (/contact)</option>
+                  <option value="custom">Custom External Link (Google Form / Nahno / URL)...</option>
+                </select>
+              </div>
+
+              <div id="ticker-external-url-wrap" class="hidden md:col-span-4">
+                <label class="block font-bold uppercase text-slate-700 mb-1">Custom Registration / External URL *</label>
+                <input type="url" id="ticker-custom-external-url" placeholder="https://forms.gle/... or https://nahno.org/..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-medium outline-none focus:border-[#0B1B3D]" />
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block font-bold uppercase text-slate-700 mb-1">Upload Image (Optional)</label>
+                <input type="file" id="ticker-custom-image" accept="image/*" onchange="handleTickerImageSelect(event)" class="w-full text-[11px] text-slate-600 file:mr-2 file:py-2 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-teal-600 file:text-white hover:file:bg-teal-700 cursor-pointer" />
+              </div>
+
+              <div id="ticker-image-preview-wrap" class="hidden md:col-span-8 flex items-center gap-3 pt-1">
+                <img id="ticker-image-preview" src="" alt="Preview" class="w-16 h-12 object-cover rounded-lg border border-slate-300" />
+                <span id="ticker-image-name" class="text-[11px] text-emerald-700 font-bold"></span>
+                <button type="button" onclick="clearTickerImage()" class="text-[11px] text-rose-600 font-bold hover:underline">Remove Image</button>
+              </div>
+              <div class="md:col-span-12 flex justify-end pt-1">
+                <button type="submit" class="btn-tgd-primary py-2.5 px-6 rounded-xl text-xs font-bold uppercase tracking-wider">
+                  + Publish Popup Announcement
+                </button>
+              </div>
+            </form>
+
+            <!-- Or Pick from Existing Published Activities -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-3 text-xs">
+              <div class="flex-1">
+                <label class="block font-bold uppercase text-slate-700 mb-1">Or Show an Existing Published Activity as a Popup</label>
+                <select id="ticker-pick-news" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-medium outline-none">
+                  <!-- Populated via JS -->
+                </select>
+              </div>
+              <button type="button" onclick="addSelectedNewsToTicker()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold uppercase tracking-wider transition shrink-0">
+                Add Activity as Popup
+              </button>
+            </div>
+
+            <!-- Active Popup Announcements List -->
+            <div class="pt-3 border-t border-slate-200">
+              <h4 class="font-extrabold text-sm text-[#0B1B3D] mb-3">Active Popup Announcements (<span id="ticker-items-count">0</span>)</h4>
+              <div id="admin-ticker-list" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-slate-200 gap-4">
+              <div>
+                <h3 class="text-xl font-extrabold text-[#0B1B3D]">News & Activities Publisher</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Publish community health drives, field campaigns, and institutional milestones.</p>
+              </div>
+              <button onclick="openAddNewsModal()" class="btn-tgd-primary px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                <span>Create New Activity</span>
+              </button>
+            </div>
+
+            <div id="admin-news-table" class="mt-4 divide-y divide-slate-100">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 6: EVENTS & WORKSHOPS                  -->
+        <!-- ========================================== -->
+        <div id="tab-events" class="admin-tab-content space-y-6 hidden">
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-slate-200 gap-4">
+              <div>
+                <h3 class="text-xl font-extrabold text-[#0B1B3D]">Events & Workshops Scheduler</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Manage seat bookings, schedule mock OSCEs, and post masterclass agendas.</p>
+              </div>
+              <button onclick="openAddEventModal()" class="btn-tgd-primary px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                <span>Schedule New Event</span>
+              </button>
+            </div>
+
+            <div id="admin-events-table" class="mt-4 divide-y divide-slate-100">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 7: PUBLIC DEPLOYMENT & DATABASE BACKUP -->
+        <!-- ========================================== -->
+        <div id="tab-system" class="admin-tab-content space-y-6 hidden">
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+            <h3 class="text-xl font-extrabold text-[#0B1B3D] mb-1">Public Deployment & Storage Architecture</h3>
+            <p class="text-xs text-slate-500 mb-6">Learn how to publish your platform to the world with a custom domain and cloud persistence.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              
+              <!-- Hosting Card -->
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <div class="flex items-center gap-2 text-teal-700 font-bold text-xs uppercase">
+                  <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                  <span>Option 1: Netlify / Vercel</span>
+                </div>
+                <h4 class="font-bold text-sm text-[#0B1B3D]">1-Click Instant Global Hosting</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Fastest way to get online with free SSL, custom domain, and lightning CDN. Just drag and drop your project folder onto netlify.com.
+                </p>
+                <div class="text-[11px] font-mono text-slate-500 bg-white p-2.5 rounded-lg border border-slate-200">
+                  Ready files: netlify.toml & vercel.json included.
+                </div>
+              </div>
+
+              <!-- Database Card -->
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <div class="flex items-center gap-2 text-indigo-700 font-bold text-xs uppercase">
+                  <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                  <span>Option 2: Supabase / Firebase</span>
+                </div>
+                <h4 class="font-bold text-sm text-[#0B1B3D]">Cloud Persistence & Real-time DB</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  To allow changes made in this admin panel to be seen immediately by all visitors on any device, connect Supabase or Firebase.
+                </p>
+                <div class="text-[11px] font-mono text-slate-500 bg-white p-2.5 rounded-lg border border-slate-200">
+                  Schema: Matches tgdStore data models.
+                </div>
+              </div>
+
+              <!-- Backup Card -->
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <div class="flex items-center gap-2 text-amber-700 font-bold text-xs uppercase">
+                  <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                  <span>Option 3: JSON Snapshots</span>
+                </div>
+                <h4 class="font-bold text-sm text-[#0B1B3D]">Zero-Setup Local Persistence</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Currently running in your browser storage. You can export complete snapshots anytime to keep your data safe.
+                </p>
+                <button onclick="exportSiteBackup()" class="btn-tgd-primary w-full py-2 rounded-lg text-xs font-bold uppercase">
+                  Export Snapshot (.json)
+                </button>
+              </div>
+
+            </div>
+
+            <!-- Danger Zone / Reset -->
+            <div class="mt-8 pt-6 border-t border-slate-200 flex items-center justify-between">
+              <div>
+                <h5 class="text-xs font-bold text-rose-700 uppercase">Emergency Data Reset</h5>
+                <p class="text-xs text-slate-500">Revert all local collections back to the official default seed catalogs.</p>
+              </div>
+              <button onclick="resetAllDefaults()" class="px-4 py-2 rounded-xl border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-bold uppercase">
+                Reset Catalogs
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODALS                                      -->
+  <!-- ========================================== -->
+
+  <!-- MODAL: EDIT STAGED EXTRACTION -->
+  <div id="modal-edit-staged" class="fixed inset-0 z-50 hidden bg-[#0B1B3D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-6">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">Editorial Review</span>
+          <h3 class="text-xl font-bold text-[#0B1B3D] mt-1">Edit Extracted Activity Before Publishing</h3>
+        </div>
+        <button onclick="closeEditStagedModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+      </div>
+
+      <form id="form-edit-staged" class="space-y-4 text-xs">
+        <input type="hidden" id="edit-staged-id" />
+
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Activity Title *</label>
+          <input type="text" id="edit-staged-title" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium outline-none focus:border-[#0B1B3D]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Category *</label>
+            <select id="edit-staged-category" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none bg-white">
+              <option value="Community Health Campaigns">Community Health Campaigns</option>
+              <option value="Academic Workshops & Research">Academic Workshops & Research</option>
+              <option value="Clinical Skills & Simulation">Clinical Skills & Simulation</option>
+              <option value="AI in Healthcare & Technology">AI in Healthcare & Technology</option>
+              <option value="Institutional Milestone">Institutional Milestone</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Date *</label>
+            <input type="text" id="edit-staged-date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Location *</label>
+            <input type="text" id="edit-staged-location" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Collaborating Organizations</label>
+            <input type="text" id="edit-staged-orgs" placeholder="e.g. NAHNO, Yarmouk University, JAPA" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Summary & Overview *</label>
+          <textarea id="edit-staged-summary" required rows="3" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-medium outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Achievements & Measurable Outcomes</label>
+          <input type="text" id="edit-staged-achievements" placeholder="e.g. 210 students screened, 8 referrals provided" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Photo / Media Image URL</label>
+          <input type="text" id="edit-staged-image" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+        </div>
+
+        <div class="pt-4 flex justify-between items-center border-t border-slate-200">
+          <button type="button" onclick="closeEditStagedModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 font-bold">Cancel</button>
+          <div class="flex items-center gap-2">
+            <button type="submit" class="btn-tgd-accent px-5 py-2.5 rounded-xl font-bold uppercase">Save Changes</button>
+            <button type="button" onclick="saveAndPublishCurrentStaged()" class="btn-tgd-primary px-6 py-2.5 rounded-xl font-bold uppercase">Save & Publish Live</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD YOUTUBE VIDEO -->
+  <div id="modal-add-video" class="fixed inset-0 z-50 hidden bg-[#0B1B3D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-6">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">YouTube Sync</span>
+          <h3 class="text-xl font-bold text-[#0B1B3D] mt-1">Add YouTube Video to Media Hub</h3>
+        </div>
+        <button onclick="closeAddVideoModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+      </div>
+
+      <form id="form-add-video" class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Video Title *</label>
+          <input type="text" id="new-video-title" required placeholder="e.g. TARGET: Medical AI Conference Keynote" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium outline-none focus:border-[#0B1B3D]" />
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">YouTube URL or Video ID *</label>
+          <input type="text" id="new-video-url" required placeholder="e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ or dQw4w9WgXcQ" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-mono text-xs outline-none focus:border-rose-600" />
+          <span class="text-[11px] text-slate-400 mt-1 block">Full URL or 11-character YouTube video ID.</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Category *</label>
+            <select id="new-video-category" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none bg-white">
+              <option value="lectures">Medical Lectures</option>
+              <option value="workshops">Clinical Workshops</option>
+              <option value="awareness">Awareness Drives</option>
+              <option value="ai">AI in Medicine (TARGET)</option>
+              <option value="highlights">Interviews & Highlights</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Duration & Date</label>
+            <input type="text" id="new-video-duration" placeholder="e.g. 45:20 • Oct 2026" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Speaker / Department / Instructor</label>
+          <input type="text" id="new-video-speaker" placeholder="e.g. Dr. Ahmad Dwiri / TGD Clinical Committee" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Description / Key Learnings</label>
+          <textarea id="new-video-desc" rows="3" placeholder="Brief summary of lecture topics..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-medium outline-none"></textarea>
+        </div>
+
+        <div class="pt-4 flex justify-end gap-3 border-t border-slate-200">
+          <button type="button" onclick="closeAddVideoModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 font-bold">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold uppercase tracking-wider">Save & Publish Video</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PREVIEW VIDEO -->
+  <div id="modal-preview-video" class="fixed inset-0 z-50 hidden bg-[#0B1B3D]/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-black rounded-3xl shadow-2xl max-w-3xl w-full overflow-hidden">
+      <div class="p-4 bg-slate-900 text-white flex justify-between items-center text-xs">
+        <span class="font-bold" id="preview-video-title">YouTube Preview</span>
+        <button onclick="closePreviewVideoModal()" class="text-slate-400 hover:text-white font-bold text-lg">✕</button>
+      </div>
+      <div class="aspect-video w-full bg-black">
+        <iframe id="preview-video-frame" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD RESOURCE -->
+  <div id="modal-add-resource" class="fixed inset-0 z-50 hidden bg-[#0B1B3D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-6">
+        <h3 class="text-xl font-bold text-[#0B1B3D]">Add Academic Resource</h3>
+        <button onclick="closeAddResourceModal()" class="text-slate-400 hover:text-slate-600 font-bold">✕</button>
+      </div>
+
+      <form id="form-add-resource" class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Title *</label>
+          <input type="text" id="new-res-title" required placeholder="e.g. Harrison's Respiratory Auscultation Guide" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium outline-none focus:border-[#0B1B3D]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Curriculum Track *</label>
+            <select id="new-res-year" onchange="populateResourceSubjects()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none bg-white">
+              <option value="pre-clinical">Pre-Clinical (السنوات ما قبل السريرية)</option>
+              <option value="clinical" selected>Clinical (السنوات السريرية)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Course / Subject *</label>
+            <select id="new-res-subject" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none bg-white">
+              <!-- Populated dynamically based on Pre-Clinical / Clinical -->
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Material Type *</label>
+            <select id="new-res-type" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none bg-white">
+              <option value="Lecture Summary">Lecture Summary</option>
+              <option value="Comprehensive Summary">Comprehensive Summary</option>
+              <option value="High-Yield Notes">High-Yield Notes</option>
+              <option value="Clinical Guide">Clinical Guide</option>
+              <option value="Question Bank">Question Bank</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">File Specs (Pages / Size)</label>
+            <input type="text" id="new-res-specs" placeholder="e.g. 34 Pages • 5.2 MB" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Upload Lecture / Summary File (PDF, Word, Slides) *</label>
+          <input type="file" id="new-res-file" accept=".pdf,.doc,.docx,.ppt,.pptx" onchange="handleResourceFileSelect(event)" class="w-full text-xs text-slate-600 p-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0B1B3D] file:text-white hover:file:bg-[#16284F] cursor-pointer" />
+          <p id="new-res-file-info" class="text-[11px] text-slate-500 mt-1">Select a PDF, Word, or PowerPoint file to attach to this lecture/summary.</p>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Author / Contributor *</label>
+          <input type="text" id="new-res-author" required placeholder="e.g. TGD Clinical Board" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Description *</label>
+          <textarea id="new-res-desc" required rows="3" placeholder="Brief clinical synopsis of the resource..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-medium outline-none"></textarea>
+        </div>
+
+        <div class="pt-4 flex justify-end gap-3">
+          <button type="button" onclick="closeAddResourceModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 font-bold">Cancel</button>
+          <button type="submit" class="btn-tgd-primary px-6 py-2.5 rounded-xl font-bold uppercase">Save & Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD NEWS -->
+  <div id="modal-add-news" class="fixed inset-0 z-50 hidden bg-[#0B1B3D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-6">
+        <h3 class="text-xl font-bold text-[#0B1B3D]">Create New Activity / Announcement</h3>
+        <button onclick="closeAddNewsModal()" class="text-slate-400 hover:text-slate-600 font-bold">✕</button>
+      </div>
+
+      <form id="form-add-news" class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Title *</label>
+          <input type="text" id="new-news-title" required placeholder="e.g. Free Pediatric Health Screening Day" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium outline-none focus:border-[#0B1B3D]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Category *</label>
+            <select id="new-news-category" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none bg-white">
+              <option value="Community Health Campaigns">Community Health Campaigns</option>
+              <option value="Academic Workshops & Research">Academic Workshops & Research</option>
+              <option value="Clinical Skills & Simulation">Clinical Skills & Simulation</option>
+              <option value="AI in Healthcare & Technology">AI in Healthcare & Technology</option>
+              <option value="Institutional Milestone">Institutional Milestone</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Date *</label>
+            <input type="text" id="new-news-date" required placeholder="e.g. 15 Oct 2026" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Location *</label>
+          <input type="text" id="new-news-location" required placeholder="e.g. Yarmouk University Hospital" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Overview Summary *</label>
+          <textarea id="new-news-summary" required rows="3" placeholder="Summary of the activity..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-medium outline-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Upload Activity Photos (Multiple)</label>
+            <input type="file" id="new-news-images" accept="image/*" multiple onchange="handleNewsImagesSelect(event)" class="w-full text-xs text-slate-600 p-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-teal-600 file:text-white hover:file:bg-teal-700 cursor-pointer" />
+            <div id="new-news-images-preview" class="mt-2 flex flex-wrap gap-2"></div>
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Upload Activity Files (Multiple)</label>
+            <input type="file" id="new-news-files" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx" multiple onchange="handleNewsFilesSelect(event)" class="w-full text-xs text-slate-600 p-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0B1B3D] file:text-white hover:file:bg-[#16284F] cursor-pointer" />
+            <div id="new-news-files-preview" class="mt-2 space-y-1"></div>
+          </div>
+        </div>
+
+        <div class="pt-4 flex justify-end gap-3">
+          <button type="button" onclick="closeAddNewsModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 font-bold">Cancel</button>
+          <button type="submit" class="btn-tgd-primary px-6 py-2.5 rounded-xl font-bold uppercase">Publish Activity</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD EVENT -->
+  <div id="modal-add-event" class="fixed inset-0 z-50 hidden bg-[#0B1B3D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-6">
+        <h3 class="text-xl font-bold text-[#0B1B3D]">Schedule New Event</h3>
+        <button onclick="closeAddEventModal()" class="text-slate-400 hover:text-slate-600 font-bold">✕</button>
+      </div>
+
+      <form id="form-add-event" class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Event Title *</label>
+          <input type="text" id="new-event-title" required placeholder="e.g. 5th Year Pediatric OSCE Simulation" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium outline-none focus:border-[#0B1B3D]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Date *</label>
+            <input type="text" id="new-event-date" required placeholder="e.g. Nov 28, 2026" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Capacity (Max Seats) *</label>
+            <input type="number" id="new-event-capacity" required value="40" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Location *</label>
+          <input type="text" id="new-event-location" required placeholder="e.g. Clinical Skills Lab, 3rd Floor" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+        </div>
+
+        <div class="pt-4 flex justify-end gap-3">
+          <button type="button" onclick="closeAddEventModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 font-bold">Cancel</button>
+          <button type="submit" class="btn-tgd-primary px-6 py-2.5 rounded-xl font-bold uppercase">Schedule Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT TEAM MEMBER -->
+  <div id="modal-team-member" class="fixed inset-0 z-50 hidden bg-[#0B1B3D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-6">
+        <h3 class="text-xl font-bold text-[#0B1B3D]" id="modal-team-title">Add Team Member</h3>
+        <button onclick="closeTeamModal()" class="text-slate-400 hover:text-slate-600 font-bold">✕</button>
+      </div>
+
+      <form id="form-team-member" class="space-y-4 text-xs">
+        <input type="hidden" id="team-edit-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Full Name (English) *</label>
+            <input type="text" id="team-name" required placeholder="e.g. Ahmad Dwiri" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Full Name (Arabic)</label>
+            <input type="text" id="team-name-ar" placeholder="مثال: أحمد دويري" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Tier / Category *</label>
+            <select id="team-tier" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium bg-white outline-none">
+              <option value="governance">Governance (مجلس الإدارة)</option>
+              <option value="director">Directors (مدراء الأقسام)</option>
+              <option value="manager">Managers (المدراء التنفيذيون)</option>
+              <option value="admin">Admins / Members (الأعضاء)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Role (English) *</label>
+            <input type="text" id="team-role" required placeholder="e.g. Media Director" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Role (Arabic)</label>
+            <input type="text" id="team-role-ar" placeholder="مثال: مدير الإعلام" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Department</label>
+            <input type="text" id="team-dept" placeholder="e.g. Media & Digital Production" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Email</label>
+            <input type="email" id="team-email" placeholder="name@tgd-doctors.org" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Photo URL or Path</label>
+            <input type="text" id="team-image-url" placeholder="assets/images/team/..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Or Upload Portrait Photo</label>
+            <input type="file" id="team-image-file" accept="image/*" onchange="handleTeamImageUpload(event)" class="w-full text-xs text-slate-600 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-100 file:text-slate-800 cursor-pointer" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Short Bio / Description</label>
+          <textarea id="team-bio" rows="2" placeholder="Role summary and contributions..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none"></textarea>
+        </div>
+
+        <div class="pt-4 flex justify-end gap-3 border-t border-slate-200">
+          <button type="button" onclick="closeTeamModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 font-bold">Cancel</button>
+          <button type="submit" class="btn-tgd-primary px-6 py-2.5 rounded-xl font-bold uppercase">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: MANUAL QUESTION CREATOR / EDITOR -->
+  <div id="modal-manual-question" class="fixed inset-0 z-50 hidden bg-[#0B1B3D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-3xl w-full p-6 sm:p-8 max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-5">
+        <h3 class="text-xl font-bold text-[#0B1B3D]" id="mq-modal-title">Create Medical Question Manually</h3>
+        <button onclick="closeManualQuestionModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+      </div>
+
+      <form id="form-manual-question" onsubmit="submitManualQuestionForm(event, false)" class="space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Track *</label>
+            <select id="mq-track" onchange="populateManualSubjects()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-medium">
+              <option value="pre-clinical">Pre-Clinical</option>
+              <option value="clinical" selected>Clinical</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Subject *</label>
+            <select id="mq-subject" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-medium"></select>
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Classification</label>
+            <select id="mq-classification" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-medium">
+              <option value="Clinical Reasoning">Clinical Reasoning</option>
+              <option value="Pathophysiology">Pathophysiology</option>
+              <option value="Diagnosis">Diagnosis</option>
+              <option value="Management">Management</option>
+              <option value="Pharmacology">Pharmacology</option>
+              <option value="Anatomy">Anatomy</option>
+              <option value="Microbiology">Microbiology</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Difficulty</label>
+            <select id="mq-difficulty" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-medium">
+              <option value="Easy">Easy</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-700 mb-1">Question Stem *</label>
+          <textarea id="mq-question" rows="3" required placeholder="Enter full clinical vignette or question..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-medium outline-none focus:border-[#0B1B3D]"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="block font-bold text-slate-700 mb-1">Option A *</label><input type="text" id="mq-opt-0" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-medium" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Option B *</label><input type="text" id="mq-opt-1" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-medium" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Option C</label><input type="text" id="mq-opt-2" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-medium" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Option D</label><input type="text" id="mq-opt-3" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-medium" /></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Correct Answer *</label>
+            <select id="mq-correct" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
+              <option value="0">Option A</option>
+              <option value="1">Option B</option>
+              <option value="2">Option C</option>
+              <option value="3">Option D</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-700 mb-1">Medical Image (ECG / X-Ray / Slide)</label>
+            <input type="file" id="mq-image-file" accept="image/*" onchange="handleManualImageUpload(event)" class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-200 file:font-bold cursor-pointer" />
+          </div>
+        </div>
+
+        <div id="mq-image-preview-wrap" class="hidden flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <img id="mq-image-preview" src="" alt="Preview" class="w-24 h-20 object-cover rounded-lg border border-slate-300" />
+          <button type="button" onclick="clearManualImage()" class="text-rose-600 font-bold hover:underline">Remove Image</button>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+          <span class="font-bold text-[#0B1B3D]">Scientific Explanation &amp; Clinical Pearls</span>
+          <button type="button" id="btn-mq-generate-ai" onclick="generateManualQuestionAI()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-sm transition">
+            ✨ Generate AI Medical Explanation
+          </button>
+        </div>
+
+        <div id="mq-ai-status-box" class="hidden p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-[11px]"></div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Correct Answer Explanation</label>
+          <textarea id="mq-explanation" rows="3" placeholder="Underlying medical reasoning, pathophysiology, diagnostic criteria..." class="w-full px-3 py-2 rounded-xl border border-slate-300 font-medium"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Key Learning Points (one per line)</label>
+          <textarea id="mq-pearls" rows="2" placeholder="Clinical pearl 1&#10;Clinical pearl 2" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-medium"></textarea>
+        </div>
+
+        <div class="pt-4 flex flex-wrap justify-end gap-2 border-t border-slate-200">
+          <button type="button" onclick="closeManualQuestionModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold uppercase">Save Draft</button>
+          <button type="button" onclick="submitManualQuestionForm(null, true)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold uppercase">✓ Approve &amp; Save to Bank</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: QUESTION REVISION HISTORY -->
+  <div id="modal-question-history" class="fixed inset-0 z-50 hidden bg-[#0B1B3D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[85vh] overflow-y-auto space-y-4">
+      <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+        <h3 class="text-lg font-extrabold text-[#0B1B3D]">Question Revision History</h3>
+        <button onclick="closeQuestionHistoryModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+      </div>
+      <div id="question-history-body" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <footer id="tgd-footer"></footer>
+
+  <script src="assets/js/tgd-data.js"></script>
+  <script src="assets/js/tgd-qbank-ai.js"></script>
+  <script src="assets/js/tgd-admin-qbank.js"></script>
+  <script src="assets/js/tgd-i18n.js"></script>
+  <script src="assets/js/tgd-core.js"></script>
+
+  <script>
+    // Role-Based Access Control (SHA-256 hash verification)
+    const ROLE_KEY = 'tgd_admin_role';
+    const ROLE_HASHES = {
+      'fec472774cc74a3217e093f90e5518e801d52c472cbca647be042ab59e3c8bd5': {
+        role: 'executive',
+        label: 'Executive Admin (الهيئة الإدارية) — Full Access',
+        tabs: ['tab-reports-staging', 'tab-youtube', 'tab-applications', 'tab-resources', 'tab-team', 'tab-news', 'tab-events', 'tab-system']
+      },
+      'e3c9497a1695b8d6daac06d102d7f7d854a99be9c33249987e286dcb3dcd4503': {
+        role: 'media',
+        label: 'Media Team (فريق الميديا) — Videos & Media Only',
+        tabs: ['tab-youtube']
+      },
+      '6c44e6a0e1ee220dd31d48ddf01d5121c3d0eab6448039c87a120ea13bbd9f8c': {
+        role: 'academic',
+        label: 'Academic Team (الفريق الأكاديمي) — Lectures, Summaries & Q&A',
+        tabs: ['tab-resources']
+      },
+      'fd79423e0067737006cde468ab9911e3805af1f00608faeb22cce755c0df88e9': {
+        role: 'community',
+        label: 'Community Team (فريق الكوميونيتي) — Reports, Activities & Events',
+        tabs: ['tab-reports-staging', 'tab-news', 'tab-events']
+      }
+    };
+
+    async function sha256Hex(str) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      // Pure-JS SHA-256 fallback for file:// contexts without crypto.subtle
+      function rightRotate(v, a) { return (v >>> a) | (v << (32 - a)); }
+      const maxWord = Math.pow(2, 32), words = [], asciiBitLength = str.length * 8;
+      let hash = [], k = [], primeCounter = 0;
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (Math.pow(candidate, .5) * maxWord) | 0;
+          k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      str += '\x80';
+      while (str.length % 64 - 56) str += '\x00';
+      for (let i = 0; i < str.length; i++) words[i >> 2] |= str.charCodeAt(i) << ((3 - i) % 4) * 8;
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, j += 16), oldHash = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      let result = '';
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    function applyRolePermissions(roleConfig) {
+      if (!roleConfig) return;
+      document.getElementById('active-role-badge').textContent = roleConfig.label;
+
+      const allowed = roleConfig.tabs;
+      const tabBtns = document.querySelectorAll('.admin-tab-btn');
+      let firstAllowedTab = null;
+
+      // Enforce strict visibility using inline style.display so Tailwind 'flex' never overrides 'hidden'
+      tabBtns.forEach(btn => {
+        const tabId = btn.getAttribute('data-tab');
+        if (allowed.includes(tabId)) {
+          btn.style.display = '';
+          btn.disabled = false;
+          if (!firstAllowedTab) firstAllowedTab = btn;
+        } else {
+          btn.style.display = 'none';
+          btn.disabled = true;
+        }
+      });
+
+      // Enforce strict KPI card visibility per role
+      document.querySelectorAll('.admin-kpi-card').forEach(card => {
+        const kpiTab = card.getAttribute('data-kpi-tab');
+        card.style.display = allowed.includes(kpiTab) ? '' : 'none';
+      });
+
+      // Only Executive Admin sees Export JSON Backup
+      const backupBtn = document.getElementById('btn-export-backup');
+      if (backupBtn) {
+        backupBtn.style.display = roleConfig.role === 'executive' ? '' : 'none';
+      }
+
+      // Hide all tab contents and activate only the first allowed tab
+      document.querySelectorAll('.admin-tab-content').forEach(c => {
+        c.classList.add('hidden');
+        c.style.display = 'none';
+      });
+      if (firstAllowedTab) {
+        const targetId = firstAllowedTab.getAttribute('data-tab');
+        tabBtns.forEach(b => {
+          b.className = 'admin-tab-btn px-5 py-3 font-bold text-xs rounded-t-xl transition text-slate-600 hover:text-slate-900 whitespace-nowrap flex items-center gap-2';
+        });
+        firstAllowedTab.className = 'admin-tab-btn active px-5 py-3 font-bold text-xs rounded-t-xl transition border-b-2 border-teal-600 bg-white text-teal-800 shadow-sm whitespace-nowrap flex items-center gap-2';
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.classList.remove('hidden');
+          targetEl.style.display = '';
+        }
+      }
+    }
+
+    function checkAuth() {
+      const savedHash = sessionStorage.getItem(ROLE_KEY);
+      const roleConfig = savedHash ? ROLE_HASHES[savedHash] : null;
+      if (roleConfig) {
+        document.getElementById('admin-login-gate').classList.add('hidden');
+        document.getElementById('admin-dashboard-view').classList.remove('hidden');
+        loadDashboardData();
+        applyRolePermissions(roleConfig);
+      } else {
+        document.getElementById('admin-login-gate').classList.remove('hidden');
+        document.getElementById('admin-dashboard-view').classList.add('hidden');
+      }
+    }
+
+    document.getElementById('admin-auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('admin-access-code').value.trim();
+      const hash = await sha256Hex(code);
+      if (ROLE_HASHES[hash]) {
+        sessionStorage.setItem(ROLE_KEY, hash);
+        checkAuth();
+        window.tgdToast(`Signed in: ${ROLE_HASHES[hash].label}`, 'success');
+      } else {
+        window.tgdToast('Invalid access code. Please check your committee code.', 'error');
+      }
+    });
+
+    window.adminLogout = function() {
+      sessionStorage.removeItem(ROLE_KEY);
+      document.getElementById('admin-access-code').value = '';
+      checkAuth();
+      window.tgdToast('Signed out of Administrative Portal', 'info');
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAuth();
+    });
+
+    // Load All Dashboard Content
+    function loadDashboardData() {
+      if (!window.tgdStore) return;
+
+      const resources = window.tgdStore.getResources();
+      const news = window.tgdStore.getNews();
+      const events = window.tgdStore.getEvents();
+      const apps = window.tgdStore.getApplications();
+      const staged = window.tgdStore.getStagedExtracts();
+      const videos = window.tgdStore.getVideos();
+      const team = window.tgdStore.getTeam();
+
+      // KPIs
+      document.getElementById('kpi-resources-count').textContent = resources.length;
+      document.getElementById('kpi-news-count').textContent = news.length;
+      document.getElementById('kpi-events-count').textContent = events.length;
+      document.getElementById('kpi-apps-count').textContent = apps.length;
+      document.getElementById('kpi-staged-count').textContent = staged.filter(s => s.status !== 'rejected').length;
+      document.getElementById('kpi-videos-count').textContent = videos.length;
+
+      document.getElementById('tab-count-staged').textContent = staged.filter(s => s.status === 'pending').length;
+      document.getElementById('tab-count-apps').textContent = apps.length;
+      document.getElementById('tab-count-team').textContent = team.length;
+
+      // 1. Render Staging Items
+      renderStagedItems('all');
+
+      // 2. Render YouTube Videos
+      renderVideosCatalog();
+
+      // 3. Render Applications
+      renderApplicationsList(apps);
+
+      // 4. Render Resources & Quizzes
+      renderResourcesTable(resources);
+      populateResourceSubjects();
+      populateQuizSubjects();
+      renderQuizzesTable();
+      if (window.TGDAdminQBank) window.TGDAdminQBank.init();
+
+      // 4.5 Render Team Manager
+      renderTeamManager();
+
+      // 5. Render News & Homepage Ticker Bar
+      renderTickerManager();
+      renderNewsTable(news);
+
+      // 6. Render Events
+      renderEventsTable(events);
+    }
+
+    // ----------------------------------------------------
+    // TAB: STAGED ANNUAL REPORT EXTRACTS
+    // ----------------------------------------------------
+    let currentStagingFilter = 'all';
+
+    function filterStaging(status) {
+      currentStagingFilter = status;
+      ['all', 'pending', 'published', 'rejected'].forEach(s => {
+        const btn = document.getElementById(`filter-stg-${s}`);
+        if (btn) {
+          if (s === status) {
+            btn.className = 'px-3 py-1.5 rounded-lg bg-[#0B1B3D] text-white font-bold';
+          } else {
+            btn.className = 'px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200';
+          }
+        }
+      });
+      renderStagedItems(status);
+    }
+
+    function renderStagedItems(filterStatus) {
+      const container = document.getElementById('staging-items-container');
+      const allStaged = window.tgdStore.getStagedExtracts();
+
+      // Update counters
+      document.getElementById('stg-count-all').textContent = allStaged.length;
+      document.getElementById('stg-count-pending').textContent = allStaged.filter(s => s.status === 'pending').length;
+      document.getElementById('stg-count-published').textContent = allStaged.filter(s => s.status === 'published').length;
+      document.getElementById('stg-count-rejected').textContent = allStaged.filter(s => s.status === 'rejected').length;
+
+      let items = allStaged;
+      if (filterStatus && filterStatus !== 'all') {
+        items = allStaged.filter(s => s.status === filterStatus);
+      }
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="py-12 text-center text-xs text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+            No staged extractions matching "${filterStatus}". Click "Analyze & Extract Report" to run extraction.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        let badgeColor = 'bg-amber-50 text-amber-800 border-amber-200';
+        let statusLabel = 'Pending Review';
+        if (item.status === 'published') {
+          badgeColor = 'bg-emerald-50 text-emerald-800 border-emerald-200';
+          statusLabel = 'Published Live';
+        } else if (item.status === 'rejected') {
+          badgeColor = 'bg-rose-50 text-rose-800 border-rose-200';
+          statusLabel = 'Rejected';
+        }
+
+        return `
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-slate-300 transition space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeColor}">${statusLabel}</span>
+                <span class="text-[11px] font-mono text-slate-500">${item.id}</span>
+                <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">${item.category}</span>
+              </div>
+              <div class="text-xs text-slate-500 font-medium">
+                ${item.date} • ${item.location}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+              <div class="md:col-span-8 space-y-2">
+                <h4 class="text-base font-bold text-[#0B1B3D]">${item.title}</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">${item.summary}</p>
+                
+                <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 pt-1">
+                  ${item.collaboratingOrgs ? `<span><strong>Partners:</strong> <span class="text-slate-800">${item.collaboratingOrgs}</span></span>` : ''}
+                  ${item.achievements ? `<span><strong>Impact:</strong> <span class="text-teal-700 font-semibold">${item.achievements}</span></span>` : ''}
+                </div>
+              </div>
+
+              ${item.image ? `
+                <div class="md:col-span-4 flex items-center justify-center">
+                  <img src="${item.image}" alt="${item.title}" class="w-full h-32 object-cover rounded-xl shadow-sm border border-slate-200" onerror="this.src='assets/images/placeholder.jpg'" />
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Actions Bar -->
+            <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <span class="text-[11px] text-slate-400">Extracted from: <strong>TGD Annual Newsletter Year 5</strong></span>
+              
+              <div class="flex items-center gap-2">
+                <button onclick="openEditStagedModal('${item.id}')" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 font-bold text-slate-700 transition">
+                  Edit Details
+                </button>
+
+                ${item.status !== 'rejected' ? `
+                  <button onclick="rejectStaged('${item.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold transition">
+                    Reject
+                  </button>
+                ` : ''}
+
+                ${item.status !== 'published' ? `
+                  <button onclick="approveAndPublish('${item.id}')" class="px-4 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-bold transition flex items-center gap-1 shadow-sm">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <span>Approve & Publish Live</span>
+                  </button>
+                ` : `
+                  <a href="news.html" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 font-bold hover:underline">
+                    View Live on Site &rarr;
+                  </a>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // AI Extraction Simulation
+    window.triggerSmartExtraction = function() {
+      const progressBox = document.getElementById('ai-extract-progress');
+      const progressBar = document.getElementById('ai-progress-bar');
+      const progressStep = document.getElementById('ai-progress-step');
+      const progressPct = document.getElementById('ai-progress-pct');
+      const btn = document.getElementById('btn-run-ai-extract');
+
+      progressBox.classList.remove('hidden');
+      btn.disabled = true;
+      btn.classList.add('opacity-50');
+
+      let currentStep = 0;
+      const steps = [
+        { pct: 15, text: 'Opening PDF document: TGD_Annual_Newsletter_Year5_2026_v8.pdf (24 Pages)...' },
+        { pct: 35, text: 'Parsing text layers & section headings (Ch 1 to Ch 9)...' },
+        { pct: 60, text: 'Extracting entities: dates, student counts, partners (NAHNO, CPF, JAPA)...' },
+        { pct: 85, text: 'Structuring 36 activity records & avoiding duplicates with live news...' },
+        { pct: 100, text: 'Extraction complete! 3 verified entries staged for admin review.' }
+      ];
+
+      function nextStep() {
+        if (currentStep < steps.length) {
+          const s = steps[currentStep];
+          progressBar.style.width = `${s.pct}%`;
+          progressPct.textContent = `${s.pct}%`;
+          progressStep.textContent = s.text;
+          currentStep++;
+          setTimeout(nextStep, 600);
+        } else {
+          setTimeout(() => {
+            btn.disabled = false;
+            btn.classList.remove('opacity-50');
+            progressBox.classList.add('hidden');
+            loadDashboardData();
+            window.tgdToast('Smart extraction complete! Entries added to Staging Queue.', 'success');
+          }, 800);
+        }
+      }
+
+      nextStep();
+    };
+
+    window.handleReportFileUpload = function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        window.tgdToast(`Uploaded "${file.name}" (${(file.size / 1024 / 1024).toFixed(1)} MB). Ready to extract.`, 'info');
+        window.triggerSmartExtraction();
+      }
+    };
+
+    // Staging Actions
+    window.approveAndPublish = function(id) {
+      const res = window.tgdStore.approveAndPublishExtract(id);
+      if (res && res.duplicate) {
+        window.tgdToast('This activity already exists on the live website. Marked as published.', 'info');
+      } else if (res) {
+        window.tgdToast('Activity approved and successfully published to live site!', 'success');
+      }
+      loadDashboardData();
+    };
+
+    window.rejectStaged = function(id) {
+      if (confirm('Discard this extracted item?')) {
+        window.tgdStore.rejectStagedExtract(id);
+        window.tgdToast('Activity item rejected.', 'info');
+        loadDashboardData();
+      }
+    };
+
+    window.batchPublishApproved = function() {
+      const staged = window.tgdStore.getStagedExtracts();
+      const pending = staged.filter(s => s.status === 'pending');
+      if (pending.length === 0) {
+        window.tgdToast('No pending activities to publish.', 'info');
+        return;
+      }
+      pending.forEach(item => {
+        window.tgdStore.approveAndPublishExtract(item.id);
+      });
+      window.tgdToast(`Published ${pending.length} activities to the live platform!`, 'success');
+      loadDashboardData();
+    };
+
+    // Modal Edit Staged
+    window.openEditStagedModal = function(id) {
+      const staged = window.tgdStore.getStagedExtracts();
+      const item = staged.find(s => s.id === id);
+      if (!item) return;
+
+      document.getElementById('edit-staged-id').value = item.id;
+      document.getElementById('edit-staged-title').value = item.title;
+      document.getElementById('edit-staged-category').value = item.category;
+      document.getElementById('edit-staged-date').value = item.date;
+      document.getElementById('edit-staged-location').value = item.location;
+      document.getElementById('edit-staged-orgs').value = item.collaboratingOrgs || '';
+      document.getElementById('edit-staged-summary').value = item.summary;
+      document.getElementById('edit-staged-achievements').value = item.achievements || '';
+      document.getElementById('edit-staged-image').value = item.image || '';
+
+      document.getElementById('modal-edit-staged').classList.remove('hidden');
+    };
+
+    window.closeEditStagedModal = function() {
+      document.getElementById('modal-edit-staged').classList.add('hidden');
+    };
+
+    document.getElementById('form-edit-staged').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('edit-staged-id').value;
+      const updates = {
+        title: document.getElementById('edit-staged-title').value,
+        category: document.getElementById('edit-staged-category').value,
+        date: document.getElementById('edit-staged-date').value,
+        location: document.getElementById('edit-staged-location').value,
+        collaboratingOrgs: document.getElementById('edit-staged-orgs').value,
+        summary: document.getElementById('edit-staged-summary').value,
+        achievements: document.getElementById('edit-staged-achievements').value,
+        image: document.getElementById('edit-staged-image').value
+      };
+      window.tgdStore.updateStagedExtract(id, updates);
+      window.closeEditStagedModal();
+      window.tgdToast('Staged activity changes saved.', 'success');
+      loadDashboardData();
+    });
+
+    window.saveAndPublishCurrentStaged = function() {
+      const id = document.getElementById('edit-staged-id').value;
+      const updates = {
+        title: document.getElementById('edit-staged-title').value,
+        category: document.getElementById('edit-staged-category').value,
+        date: document.getElementById('edit-staged-date').value,
+        location: document.getElementById('edit-staged-location').value,
+        collaboratingOrgs: document.getElementById('edit-staged-orgs').value,
+        summary: document.getElementById('edit-staged-summary').value,
+        achievements: document.getElementById('edit-staged-achievements').value,
+        image: document.getElementById('edit-staged-image').value
+      };
+      window.tgdStore.updateStagedExtract(id, updates);
+      window.tgdStore.approveAndPublishExtract(id);
+      window.closeEditStagedModal();
+      window.tgdToast('Saved and published live to activities catalog!', 'success');
+      loadDashboardData();
+    };
+
+    // ----------------------------------------------------
+    // TAB: YOUTUBE MEDIA HUB & AUTO-SYNC
+    // ----------------------------------------------------
+    function renderVideosCatalog() {
+      const subSelect = document.getElementById('yt-link-subject');
+      if (subSelect && window.tgdStore) {
+        const allYears = window.tgdStore.getYears();
+        subSelect.innerHTML = allYears.map(y => `
+          <optgroup label="${y.name}">
+            ${y.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
+          </optgroup>
+        `).join('');
+      }
+      const container = document.getElementById('admin-videos-table');
+      const videos = window.tgdStore.getVideos();
+      document.getElementById('videos-catalog-count').textContent = videos.length;
+
+      if (videos.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">No videos in catalog. Click "Sync" or "Add Video".</div>`;
+        return;
+      }
+
+      container.innerHTML = videos.map(v => `
+        <div class="p-4 flex items-center justify-between gap-4 hover:bg-slate-50 transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${v.thumbnail}" alt="${v.title}" class="w-16 h-10 object-cover rounded-lg border border-slate-200 shrink-0" onerror="this.src='assets/images/placeholder.jpg'" />
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-[#0B1B3D] truncate">${v.title}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">
+                <span class="text-rose-600 font-semibold uppercase">${v.category}</span> • 
+                <span>${v.duration}</span> • 
+                <span>${v.views} views</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="previewVideo('${v.youtubeId}', '${v.title.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+              Preview
+            </button>
+            <button onclick="deleteVideo('${v.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('form-link-playlist').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const subSelect = document.getElementById('yt-link-subject');
+      const subjectId = subSelect.value;
+      const subjectName = subSelect.options[subSelect.selectedIndex]?.text || subjectId;
+      let raw = document.getElementById('yt-link-playlist-url').value.trim();
+      const listMatch = raw.match(/[?&]list=([A-Za-z0-9_-]+)/);
+      const playlistId = listMatch ? listMatch[1] : raw;
+
+      if (!playlistId || !playlistId.startsWith('PL')) {
+        window.tgdToast('Please enter a valid YouTube Playlist URL or ID starting with PL...', 'error');
+        return;
+      }
+
+      window.tgdStore.saveAcademicPlaylist(subjectId, playlistId, `${subjectName} – Official Playlist`);
+      document.getElementById('form-link-playlist').reset();
+      window.tgdToast(`Linked playlist ${playlistId} to ${subjectName}! New videos added to it on YouTube will appear automatically.`, 'success');
+    });
+
+    window.syncYouTubeChannel = async function() {
+      const btn = document.getElementById('btn-sync-yt');
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-spin">↻</span> Syncing with @thegooddoctors-TGD...`;
+
+      const cfg = window.tgdStore.getYoutubeConfig();
+      const channelId = window.TGD_YOUTUBE_CHANNEL_ID || 'UCFwcRbFkII1sCZdN6mBgvJg';
+
+      try {
+        if (cfg && cfg.apiKey) {
+          const plUrl = `https://www.googleapis.com/youtube/v3/playlists?part=snippet,contentDetails&channelId=${channelId}&maxResults=50&key=${encodeURIComponent(cfg.apiKey)}`;
+          const res = await fetch(plUrl);
+          if (!res.ok) throw new Error(`YouTube API error (${res.status})`);
+          const data = await res.json();
+          let matchedCount = 0;
+          (data.items || []).forEach(pl => {
+            const title = pl.snippet?.title || '';
+            const subId = window.tgdStore.matchSubjectByPlaylistTitle(title);
+            if (subId) {
+              window.tgdStore.saveAcademicPlaylist(subId, pl.id, title);
+              matchedCount++;
+            }
+          });
+          window.tgdToast(`Synced ${data.items?.length || 0} playlists from @thegooddoctors-TGD and auto-mapped ${matchedCount} to Academic Subjects!`, 'success');
+        } else {
+          window.tgdToast('All official @thegooddoctors-TGD playlists are already linked! Add a YouTube API v3 Key above for live one-click playlist auto-discovery.', 'info');
+        }
+      } catch (err) {
+        window.tgdToast(`Sync error: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span>Sync Latest Channel Videos</span>
+        `;
+        loadDashboardData();
+      }
+    };
+
+    window.toggleApiSettings = function() {
+      const p = document.getElementById('api-settings-panel');
+      const ind = document.getElementById('api-toggle-indicator');
+      if (p.classList.contains('hidden')) {
+        p.classList.remove('hidden');
+        ind.textContent = '▲ Close';
+      } else {
+        p.classList.add('hidden');
+        ind.textContent = '▼ Configure';
+      }
+    };
+
+    window.saveYouTubeApiSettings = function() {
+      const key = document.getElementById('yt-api-key').value.trim();
+      const ch = document.getElementById('yt-channel-id').value.trim();
+      window.tgdStore.saveYoutubeConfig({ apiKey: key, channelId: ch });
+      window.tgdToast('YouTube API configuration saved.', 'success');
+      window.toggleApiSettings();
+    };
+
+    window.openAddVideoModal = function() {
+      document.getElementById('modal-add-video').classList.remove('hidden');
+    };
+    window.closeAddVideoModal = function() {
+      document.getElementById('modal-add-video').classList.add('hidden');
+    };
+
+    document.getElementById('form-add-video').addEventListener('submit', (e) => {
+      e.preventDefault();
+      let inputUrl = document.getElementById('new-video-url').value.trim();
+      let ytId = inputUrl;
+
+      // Extract ID if full URL
+      if (inputUrl.includes('v=')) {
+        ytId = inputUrl.split('v=')[1].split('&')[0];
+      } else if (inputUrl.includes('youtu.be/')) {
+        ytId = inputUrl.split('youtu.be/')[1].split('?')[0];
+      }
+
+      const video = {
+        title: document.getElementById('new-video-title').value.trim(),
+        youtubeId: ytId,
+        category: document.getElementById('new-video-category').value,
+        duration: document.getElementById('new-video-duration').value.trim() || '30:00',
+        date: 'Nov 2026',
+        speaker: document.getElementById('new-video-speaker').value.trim(),
+        description: document.getElementById('new-video-desc').value.trim()
+      };
+
+      window.tgdStore.addVideo(video);
+      window.closeAddVideoModal();
+      window.tgdToast('Video added to Media Hub!', 'success');
+      loadDashboardData();
+    });
+
+    window.previewVideo = function(ytId, title) {
+      document.getElementById('preview-video-title').textContent = title;
+      document.getElementById('preview-video-frame').src = `https://www.youtube.com/embed/${ytId}?autoplay=1`;
+      document.getElementById('modal-preview-video').classList.remove('hidden');
+    };
+    window.closePreviewVideoModal = function() {
+      document.getElementById('preview-video-frame').src = '';
+      document.getElementById('modal-preview-video').classList.add('hidden');
+    };
+
+    window.deleteVideo = function(id) {
+      if (confirm('Delete this video from the media hub?')) {
+        window.tgdStore.deleteVideo(id);
+        window.tgdToast('Video removed.', 'info');
+        loadDashboardData();
+      }
+    };
+
+    // ----------------------------------------------------
+    // TAB: APPLICATIONS, RESOURCES, NEWS, EVENTS
+    // ----------------------------------------------------
+    function renderApplicationsList(apps) {
+      const appsList = document.getElementById('admin-apps-list');
+      if (apps.length === 0) {
+        appsList.innerHTML = `<div class="py-8 text-center text-xs text-slate-400">No applications received yet.</div>`;
+      } else {
+        appsList.innerHTML = apps.map(a => `
+          <div class="py-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="font-mono text-[11px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">${a.id}</span>
+                <span class="font-bold text-slate-900 text-sm ml-2">${a.fullName}</span>
+                <span class="text-xs text-slate-500 ml-1">(${a.academicYear})</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <select onchange="changeAppStatus('${a.id}', this.value)" class="text-xs py-1 px-2.5 rounded-lg border border-slate-300 font-semibold bg-white text-slate-700 outline-none">
+                  <option value="Received" ${a.status === 'Received' ? 'selected' : ''}>Received</option>
+                  <option value="Under Review" ${a.status === 'Under Review' ? 'selected' : ''}>Under Review</option>
+                  <option value="Shortlisted" ${a.status === 'Shortlisted' ? 'selected' : ''}>Shortlisted</option>
+                  <option value="Accepted" ${a.status === 'Accepted' ? 'selected' : ''}>Accepted</option>
+                </select>
+                <span class="text-[11px] text-slate-400 font-medium">${a.submittedAt}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <div><strong>Email:</strong> ${a.email}</div>
+              <div><strong>Phone:</strong> ${a.phone}</div>
+              <div><strong>Target Dept:</strong> <span class="text-teal-700 font-bold">${a.preferredDepartment}</span></div>
+            </div>
+
+            <div class="text-xs text-slate-600 leading-relaxed bg-white p-3 rounded-xl border border-slate-200">
+              <strong class="text-slate-800">Motivation Statement:</strong> ${a.motivation}
+              ${a.skills && a.skills.length > 0 ? `<div class="mt-2 flex gap-1">${a.skills.map(s => `<span class="bg-blue-50 text-blue-800 px-2 py-0.5 rounded text-[10px] font-semibold">${s}</span>`).join('')}</div>` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderResourcesTable(resources) {
+      const resTable = document.getElementById('admin-resources-table');
+      resTable.innerHTML = resources.map(r => `
+        <div class="py-3 flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-[#0B1B3D] truncate">${r.title}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">
+              <span>${r.yearName}</span> • 
+              <span>${r.subject}</span> • 
+              <span class="text-teal-700 font-medium">${r.type}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="academic-resource.html?id=${r.id}" target="_blank" class="px-3 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700">Preview</a>
+            <button onclick="deleteResourceItem('${r.id}')" class="px-3 py-1 rounded bg-rose-50 hover:bg-rose-100 text-[11px] font-bold text-rose-700">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Homepage Popup Announcement / Text Bar Controller (Executive & Community)
+    let pendingTickerImageDataUrl = '';
+
+    const TICKER_CATEGORY_DEFAULT_LINK = {
+      'Volunteering Opportunity': '/join',
+      'Activity & Campaign': '/news',
+      'Workshop & Event': '/events',
+      'Academic & Lectures': '/academic',
+      'Interactive Quiz': '/academic-year?track=clinical#quiz-section',
+      'Membership & Join': '/join',
+      'Media & YouTube': '/media',
+      'General Announcement': '/news'
+    };
+
+    window.syncTickerDestinationByCategory = function() {
+      const catEl = document.getElementById('ticker-custom-category');
+      const linkEl = document.getElementById('ticker-custom-link');
+      if (!catEl || !linkEl) return;
+      const suggested = TICKER_CATEGORY_DEFAULT_LINK[catEl.value] || '/news';
+      linkEl.value = suggested;
+      toggleTickerCustomUrl();
+    };
+
+    window.toggleTickerCustomUrl = function() {
+      const linkEl = document.getElementById('ticker-custom-link');
+      const wrap = document.getElementById('ticker-external-url-wrap');
+      const urlInput = document.getElementById('ticker-custom-external-url');
+      if (!linkEl || !wrap || !urlInput) return;
+      if (linkEl.value === 'custom') {
+        wrap.classList.remove('hidden');
+        urlInput.required = true;
+      } else {
+        wrap.classList.add('hidden');
+        urlInput.required = false;
+        urlInput.value = '';
+      }
+    };
+
+    function formatPopupDate(isoDate) {
+      if (!isoDate) return '';
+      const d = new Date(isoDate + 'T00:00:00');
+      if (isNaN(d.getTime())) return isoDate;
+      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    window.handleTickerImageSelect = function(e) {
+      const file = e.target.files[0];
+      if (!file) {
+        clearTickerImage();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        pendingTickerImageDataUrl = evt.target.result;
+        const wrap = document.getElementById('ticker-image-preview-wrap');
+        const img = document.getElementById('ticker-image-preview');
+        const nameEl = document.getElementById('ticker-image-name');
+        if (img) img.src = pendingTickerImageDataUrl;
+        if (nameEl) nameEl.textContent = `✓ ${file.name}`;
+        if (wrap) wrap.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.clearTickerImage = function() {
+      pendingTickerImageDataUrl = '';
+      const input = document.getElementById('ticker-custom-image');
+      const wrap = document.getElementById('ticker-image-preview-wrap');
+      if (input) input.value = '';
+      if (wrap) wrap.classList.add('hidden');
+    };
+
+    function renderTickerManager() {
+      const listEl = document.getElementById('admin-ticker-list');
+      const countEl = document.getElementById('ticker-items-count');
+      const pickEl = document.getElementById('ticker-pick-news');
+      if (!listEl || !window.tgdStore) return;
+
+      const popupItems = window.tgdStore.getPopupAnnouncements();
+      const allNews = window.tgdStore.getNews();
+
+      if (countEl) countEl.textContent = popupItems.length;
+
+      if (pickEl) {
+        pickEl.innerHTML = allNews.length
+          ? allNews.map(n => `<option value="${n.id}">${n.title} (${n.date || ''})</option>`).join('')
+          : `<option value="">No published activities available</option>`;
+      }
+
+      if (popupItems.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">No active popup announcements. Add one above to display an alert window when visitors open the homepage.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = popupItems.map(item => `
+        <div class="p-3.5 flex items-center justify-between gap-4 hover:bg-slate-50 transition">
+          <div class="flex items-center gap-3 min-w-0">
+            ${item.image ? `<img src="${item.image}" alt="" class="w-14 h-11 rounded-lg object-cover border border-slate-200 shrink-0 bg-slate-100" onerror="this.style.display='none'" />` : `<div class="w-14 h-11 rounded-lg bg-[#0B1B3D] text-teal-300 flex items-center justify-center text-xs font-extrabold shrink-0">ALERT</div>`}
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-[#0B1B3D] truncate">${item.title}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">
+                <span class="text-teal-700 font-semibold">${item.category || 'Announcement'}</span>
+                ${item.date ? ` • <span>${item.date}</span>` : ''}
+                ${item.link ? ` • <span class="font-mono text-indigo-700">&rarr; ${item.link}</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <button onclick="removeTickerItem('${item.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-[11px] font-bold text-rose-700 shrink-0 transition">
+            Remove
+          </button>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('form-add-ticker').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('ticker-custom-title').value.trim();
+      if (!title) return;
+      const category = document.getElementById('ticker-custom-category').value || 'General Announcement';
+      const rawDate = document.getElementById('ticker-custom-date').value;
+      const date = formatPopupDate(rawDate);
+      const selectedLink = document.getElementById('ticker-custom-link').value;
+      const externalUrl = document.getElementById('ticker-custom-external-url').value.trim();
+      const finalLink = selectedLink === 'custom' ? (externalUrl || '/news') : selectedLink;
+
+      window.tgdStore.addPopupAnnouncement({
+        title,
+        category,
+        date,
+        image: pendingTickerImageDataUrl || '',
+        link: finalLink
+      });
+
+      document.getElementById('form-add-ticker').reset();
+      clearTickerImage();
+      syncTickerDestinationByCategory();
+      renderTickerManager();
+      window.tgdToast('Popup announcement published! Visitors will see it when opening the homepage.', 'success');
+    });
+
+    window.addSelectedNewsToTicker = function() {
+      const pickEl = document.getElementById('ticker-pick-news');
+      const newsId = pickEl ? pickEl.value : '';
+      if (!newsId) return;
+      const n = window.tgdStore.getNewsById(newsId);
+      if (!n) return;
+
+      const existing = window.tgdStore.getPopupAnnouncements();
+      if (existing.some(t => t.newsId === n.id || t.title === n.title)) {
+        window.tgdToast('This activity is already active as a popup announcement.', 'info');
+        return;
+      }
+
+      window.tgdStore.addPopupAnnouncement({
+        newsId: n.id,
+        title: n.title,
+        category: n.category || 'Activity',
+        date: n.date || '',
+        image: n.image || '',
+        link: `/news-detail?id=${n.id}`
+      });
+      renderTickerManager();
+      window.tgdToast('Activity added as Homepage Popup Announcement!', 'success');
+    };
+
+    window.removeTickerItem = function(id) {
+      window.tgdStore.deletePopupAnnouncement(id);
+      renderTickerManager();
+      window.tgdToast('Popup announcement removed.', 'info');
+    };
+
+    function renderNewsTable(news) {
+      const newsTable = document.getElementById('admin-news-table');
+      newsTable.innerHTML = news.map(n => `
+        <div class="py-3 flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-[#0B1B3D] truncate">${n.title}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">
+              <span class="text-indigo-700 font-medium">${n.category}</span> • 
+              <span>${n.date}</span> • 
+              <span>${n.location}</span>
+              ${Array.isArray(n.gallery) && n.gallery.length ? ` • <span class="text-teal-700 font-semibold">${n.gallery.length} Photo(s)</span>` : ''}
+              ${Array.isArray(n.attachments) && n.attachments.length ? ` • <span class="text-amber-700 font-semibold">${n.attachments.length} File(s)</span>` : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="news-detail.html?id=${n.id}" target="_blank" class="px-3 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700">View</a>
+            <button onclick="deleteNewsItem('${n.id}')" class="px-3 py-1 rounded bg-rose-50 hover:bg-rose-100 text-[11px] font-bold text-rose-700">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderEventsTable(events) {
+      const eventsTable = document.getElementById('admin-events-table');
+      eventsTable.innerHTML = events.map(e => `
+        <div class="py-3 flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-[#0B1B3D] truncate">${e.title}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">
+              <span>${e.date}</span> • 
+              <span>${e.location}</span> • 
+              <span class="font-bold text-teal-700">${e.registeredCount}/${e.capacity} Seats Booked</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="event-detail.html?id=${e.id}" target="_blank" class="px-3 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700">View</a>
+            <button onclick="deleteEventItem('${e.id}')" class="px-3 py-1 rounded bg-rose-50 hover:bg-rose-100 text-[11px] font-bold text-rose-700">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Tab switcher (with strict role enforcement)
+    document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const savedHash = sessionStorage.getItem(ROLE_KEY);
+        const roleConfig = savedHash ? ROLE_HASHES[savedHash] : null;
+        const target = btn.getAttribute('data-tab');
+        if (!roleConfig || !roleConfig.tabs.includes(target)) {
+          window.tgdToast('Access denied for your committee role.', 'error');
+          return;
+        }
+
+        document.querySelectorAll('.admin-tab-btn').forEach(b => {
+          b.className = 'admin-tab-btn px-5 py-3 font-bold text-xs rounded-t-xl transition text-slate-600 hover:text-slate-900 whitespace-nowrap flex items-center gap-2';
+        });
+        btn.className = 'admin-tab-btn active px-5 py-3 font-bold text-xs rounded-t-xl transition border-b-2 border-teal-600 bg-white text-teal-800 shadow-sm whitespace-nowrap flex items-center gap-2';
+
+        document.querySelectorAll('.admin-tab-content').forEach(c => {
+          c.classList.add('hidden');
+          c.style.display = 'none';
+        });
+        const targetEl = document.getElementById(target);
+        if (targetEl) {
+          targetEl.classList.remove('hidden');
+          targetEl.style.display = '';
+        }
+      });
+    });
+
+    // App Status Handler
+    window.changeAppStatus = function(id, newStatus) {
+      window.tgdStore.updateApplicationStatus(id, newStatus);
+      window.tgdToast(`Application ${id} status updated to: ${newStatus}`, 'success');
+    };
+
+    // Delete Operations
+    window.deleteResourceItem = function(id) {
+      if (confirm('Delete this resource from the library?')) {
+        window.tgdStore.deleteResource(id);
+        loadDashboardData();
+        window.tgdToast('Resource removed successfully.', 'info');
+      }
+    };
+    window.deleteNewsItem = function(id) {
+      if (confirm('Delete this published activity?')) {
+        window.tgdStore.deleteNews(id);
+        loadDashboardData();
+        window.tgdToast('Activity removed.', 'info');
+      }
+    };
+    window.deleteEventItem = function(id) {
+      if (confirm('Delete this event?')) {
+        window.tgdStore.deleteEvent(id);
+        loadDashboardData();
+        window.tgdToast('Event deleted.', 'info');
+      }
+    };
+
+    // Add Resource Modal (with Pre-Clinical / Clinical cascading subjects + File Upload)
+    let pendingResourceFile = null;
+
+    window.populateResourceSubjects = function() {
+      const yearEl = document.getElementById('new-res-year');
+      const subSelect = document.getElementById('new-res-subject');
+      if (!yearEl || !subSelect || !window.tgdStore) return;
+      const yearObj = window.tgdStore.getYearById(yearEl.value);
+      if (!yearObj) return;
+      subSelect.innerHTML = yearObj.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    };
+
+    window.handleResourceFileSelect = function(e) {
+      const file = e.target.files[0];
+      const infoEl = document.getElementById('new-res-file-info');
+      if (!file) {
+        pendingResourceFile = null;
+        if (infoEl) infoEl.textContent = 'Select a PDF, Word, or PowerPoint file to attach to this lecture/summary.';
+        return;
+      }
+      const ext = (file.name.split('.').pop() || 'FILE').toUpperCase();
+      const sizeMb = (file.size / 1024 / 1024).toFixed(2);
+      const specsInput = document.getElementById('new-res-specs');
+      if (specsInput && !specsInput.value.trim()) {
+        specsInput.value = `${ext} • ${sizeMb} MB`;
+      }
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        pendingResourceFile = {
+          name: file.name,
+          format: ext,
+          size: `${sizeMb} MB`,
+          url: file.size <= 3 * 1024 * 1024 ? evt.target.result : '#'
+        };
+        if (infoEl) {
+          infoEl.innerHTML = `<span class="text-emerald-700 font-bold">✓ Attached: ${file.name} (${sizeMb} MB)</span>`;
+        }
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.openAddResourceModal = function() {
+      pendingResourceFile = null;
+      const infoEl = document.getElementById('new-res-file-info');
+      if (infoEl) infoEl.textContent = 'Select a PDF, Word, or PowerPoint file to attach to this lecture/summary.';
+      populateResourceSubjects();
+      document.getElementById('modal-add-resource').classList.remove('hidden');
+    };
+    window.closeAddResourceModal = function() {
+      document.getElementById('modal-add-resource').classList.add('hidden');
+    };
+
+    document.getElementById('form-add-resource').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const trackMap = {
+        'pre-clinical': 'Pre-Clinical Years',
+        'clinical': 'Clinical Years'
+      };
+
+      const yId = document.getElementById('new-res-year').value;
+      const subSelect = document.getElementById('new-res-subject');
+      const subjectId = subSelect.value;
+      const subjectName = subSelect.options[subSelect.selectedIndex]?.text || subjectId;
+
+      const res = {
+        title: document.getElementById('new-res-title').value.trim(),
+        academicYearId: yId,
+        yearName: trackMap[yId] || 'Clinical Years',
+        subjectId: subjectId,
+        subject: subjectName,
+        type: document.getElementById('new-res-type').value,
+        format: pendingResourceFile?.format || 'PDF',
+        fileName: pendingResourceFile?.name || '',
+        fileSpecs: document.getElementById('new-res-specs').value.trim() || (pendingResourceFile ? `${pendingResourceFile.format} • ${pendingResourceFile.size}` : 'PDF Document'),
+        author: document.getElementById('new-res-author').value.trim(),
+        description: document.getElementById('new-res-desc').value.trim(),
+        verified: true,
+        downloadUrl: pendingResourceFile?.url || '#'
+      };
+
+      window.tgdStore.addResource(res);
+      pendingResourceFile = null;
+      window.closeAddResourceModal();
+      document.getElementById('form-add-resource').reset();
+      populateResourceSubjects();
+      window.tgdToast('Academic resource published!', 'success');
+      loadDashboardData();
+    });
+
+    // Add News Modal (with Multiple Photos & Multiple File Attachments)
+    let pendingNewsImages = [];
+    let pendingNewsFiles = [];
+
+    window.handleNewsImagesSelect = function(e) {
+      const files = Array.from(e.target.files || []);
+      const preview = document.getElementById('new-news-images-preview');
+      if (!files.length) return;
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          pendingNewsImages.push({ name: file.name, dataUrl: evt.target.result });
+          renderPendingNewsImages();
+        };
+        reader.readAsDataURL(file);
+      });
+      if (preview) renderPendingNewsImages();
+    };
+
+    function renderPendingNewsImages() {
+      const preview = document.getElementById('new-news-images-preview');
+      if (!preview) return;
+      preview.innerHTML = pendingNewsImages.map((img, i) => `
+        <div class="relative group w-14 h-14 rounded-lg overflow-hidden border border-slate-200">
+          <img src="${img.dataUrl}" alt="${img.name}" class="w-full h-full object-cover" />
+          <button type="button" onclick="removePendingNewsImage(${i})" class="absolute top-0 right-0 bg-rose-600 text-white text-[10px] w-4 h-4 flex items-center justify-center">✕</button>
+        </div>
+      `).join('');
+    }
+
+    window.removePendingNewsImage = function(idx) {
+      pendingNewsImages.splice(idx, 1);
+      renderPendingNewsImages();
+    };
+
+    window.handleNewsFilesSelect = function(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      files.forEach(file => {
+        const sizeMb = (file.size / 1024 / 1024).toFixed(2);
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          pendingNewsFiles.push({
+            name: file.name,
+            size: `${sizeMb} MB`,
+            type: file.type || file.name.split('.').pop().toUpperCase(),
+            url: file.size <= 3 * 1024 * 1024 ? evt.target.result : '#'
+          });
+          renderPendingNewsFiles();
+        };
+        reader.readAsDataURL(file);
+      });
+    };
+
+    function renderPendingNewsFiles() {
+      const preview = document.getElementById('new-news-files-preview');
+      if (!preview) return;
+      preview.innerHTML = pendingNewsFiles.map((f, i) => `
+        <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-100 text-[11px] text-slate-700">
+          <span class="truncate font-semibold">${f.name} (${f.size})</span>
+          <button type="button" onclick="removePendingNewsFile(${i})" class="text-rose-600 font-bold hover:underline shrink-0">✕</button>
+        </div>
+      `).join('');
+    }
+
+    window.removePendingNewsFile = function(idx) {
+      pendingNewsFiles.splice(idx, 1);
+      renderPendingNewsFiles();
+    };
+
+    window.openAddNewsModal = function() {
+      pendingNewsImages = [];
+      pendingNewsFiles = [];
+      renderPendingNewsImages();
+      renderPendingNewsFiles();
+      document.getElementById('modal-add-news').classList.remove('hidden');
+    };
+    window.closeAddNewsModal = function() {
+      document.getElementById('modal-add-news').classList.add('hidden');
+    };
+
+    document.getElementById('form-add-news').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const galleryUrls = pendingNewsImages.map(img => img.dataUrl);
+      const n = {
+        title: document.getElementById('new-news-title').value.trim(),
+        category: document.getElementById('new-news-category').value,
+        date: document.getElementById('new-news-date').value.trim(),
+        location: document.getElementById('new-news-location').value.trim(),
+        summary: document.getElementById('new-news-summary').value.trim(),
+        content: document.getElementById('new-news-summary').value.trim(),
+        image: galleryUrls[0] || 'assets/images/placeholder.jpg',
+        gallery: galleryUrls,
+        attachments: pendingNewsFiles.slice()
+      };
+
+      window.tgdStore.addNews(n);
+      pendingNewsImages = [];
+      pendingNewsFiles = [];
+      window.closeAddNewsModal();
+      document.getElementById('form-add-news').reset();
+      renderPendingNewsImages();
+      renderPendingNewsFiles();
+      window.tgdToast(`Activity published with ${galleryUrls.length} photo(s) and ${n.attachments.length} file(s)!`, 'success');
+      loadDashboardData();
+    });
+
+    // Add Event Modal
+    window.openAddEventModal = function() {
+      document.getElementById('modal-add-event').classList.remove('hidden');
+    };
+    window.closeAddEventModal = function() {
+      document.getElementById('modal-add-event').classList.add('hidden');
+    };
+
+    document.getElementById('form-add-event').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ev = {
+        title: document.getElementById('new-event-title').value,
+        date: document.getElementById('new-event-date').value,
+        capacity: parseInt(document.getElementById('new-event-capacity').value) || 30,
+        registeredCount: 0,
+        location: document.getElementById('new-event-location').value,
+        description: 'Exclusive clinical training and academic workshop organized by TGD.',
+        speakers: ['TGD Faculty & Senior Clinicians'],
+        agenda: ['Registration & Briefing', 'Core Clinical Training', 'Q&A and Hands-on Practice']
+      };
+
+      window.tgdStore.addEvent(ev);
+      window.closeAddEventModal();
+      document.getElementById('form-add-event').reset();
+      window.tgdToast('New event scheduled!', 'success');
+      loadDashboardData();
+    });
+
+    // CSV & Backup Exporters
+    window.exportApplicationsCsv = function() {
+      const apps = window.tgdStore.getApplications();
+      let csv = 'ID,Full Name,Academic Year,Department,Email,Phone,Status,Submitted At\n';
+      apps.forEach(a => {
+        csv += `"${a.id}","${a.fullName}","${a.academicYear}","${a.preferredDepartment}","${a.email}","${a.phone}","${a.status}","${a.submittedAt}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', `TGD_Applications_${new Date().toISOString().slice(0,10)}.csv`);
+      link.click();
+      window.tgdToast('Applications exported to CSV.', 'success');
+    };
+
+    window.exportSiteBackup = function() {
+      const jsonStr = window.tgdStore.exportAll();
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', `TGD_Full_Database_Backup_${new Date().toISOString().slice(0,10)}.json`);
+      link.click();
+      window.tgdToast('Complete system backup JSON downloaded.', 'success');
+    };
+
+    window.resetAllDefaults = function() {
+      if (confirm('Are you sure you want to restore initial default seed data? All custom edits will be reset.')) {
+        window.tgdStore.resetToDefaults();
+        loadDashboardData();
+        window.tgdToast('Database successfully restored to defaults.', 'info');
+      }
+    };
+
+    // ----------------------------------------------------
+    // TEAM & LEADERSHIP MANAGER (Governance, Directors, Managers, Admins)
+    // ----------------------------------------------------
+    function renderTeamManager() {
+      const container = document.getElementById('admin-team-sections');
+      if (!container || !window.tgdStore) return;
+      const all = window.tgdStore.getTeam();
+
+      const groups = [
+        { tier: 'governance', title: 'Governance (مجلس الإدارة)', badge: 'bg-[#0B1B3D] text-white' },
+        { tier: 'director', title: 'Directors (مدراء الأقسام)', badge: 'bg-teal-700 text-white' },
+        { tier: 'manager', title: 'Managers (المدراء التنفيذيون)', badge: 'bg-indigo-700 text-white' },
+        { tier: 'admin', title: 'Admins / Members (الأعضاء والإداريون)', badge: 'bg-slate-700 text-white' }
+      ];
+
+      container.innerHTML = groups.map(g => {
+        const members = all.filter(m => m.tier === g.tier);
+        return `
+          <div class="rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase ${g.badge}">${g.tier}</span>
+                <h4 class="font-extrabold text-sm text-[#0B1B3D]">${g.title}</h4>
+              </div>
+              <span class="text-xs font-bold text-slate-500">${members.length} ${members.length === 1 ? 'Member' : 'Members'}</span>
+            </div>
+            <div class="divide-y divide-slate-100 bg-white">
+              ${members.length === 0 ? `
+                <div class="p-6 text-center text-xs text-slate-400">
+                  No members in ${g.title} yet. Click "Add Team Member" above to add one.
+                </div>
+              ` : members.map((m, idx) => `
+                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/70 transition">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img src="${m.image || 'assets/images/tgd-logo.png'}" alt="${m.name}" class="w-12 h-12 rounded-xl object-cover object-top border border-slate-200 shrink-0 bg-slate-100" />
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold text-[#0B1B3D] truncate">${m.name} ${m.nameAr ? `<span class="text-xs text-slate-500 font-normal">(${m.nameAr})</span>` : ''}</div>
+                      <div class="text-xs text-teal-700 font-semibold">${m.role} ${m.roleAr ? `• ${m.roleAr}` : ''}</div>
+                      <div class="text-[11px] text-slate-400 truncate">${m.department || ''}</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="moveTeamMemberOrder('${m.id}', 'up')" ${idx === 0 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30 text-xs font-bold text-slate-700" title="Move Up (Show Earlier)">↑</button>
+                    <button onclick="moveTeamMemberOrder('${m.id}', 'down')" ${idx === members.length - 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30 text-xs font-bold text-slate-700" title="Move Down (Show Later)">↓</button>
+                    <button onclick="openTeamModal('${m.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Edit</button>
+                    <button onclick="deleteTeamMemberItem('${m.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-700">Remove</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.moveTeamMemberOrder = function(id, dir) {
+      if (window.tgdStore.moveTeamMember(id, dir)) {
+        loadDashboardData();
+        window.tgdToast('Display order updated!', 'success');
+      }
+    };
+
+    window.deleteTeamMemberItem = function(id) {
+      if (confirm('Remove this member from the team?')) {
+        window.tgdStore.deleteTeamMember(id);
+        loadDashboardData();
+        window.tgdToast('Team member removed.', 'info');
+      }
+    };
+
+    window.openTeamModal = function(editId) {
+      document.getElementById('form-team-member').reset();
+      document.getElementById('team-edit-id').value = editId || '';
+      if (editId) {
+        const m = window.tgdStore.getTeamById(editId);
+        if (m) {
+          document.getElementById('modal-team-title').textContent = 'Edit Team Member';
+          document.getElementById('team-name').value = m.name || '';
+          document.getElementById('team-name-ar').value = m.nameAr || '';
+          document.getElementById('team-tier').value = m.tier || 'admin';
+          document.getElementById('team-role').value = m.role || '';
+          document.getElementById('team-role-ar').value = m.roleAr || '';
+          document.getElementById('team-dept').value = m.department || '';
+          document.getElementById('team-email').value = m.email || '';
+          document.getElementById('team-image-url').value = m.image || '';
+          document.getElementById('team-bio').value = m.bio || '';
+        }
+      } else {
+        document.getElementById('modal-team-title').textContent = 'Add Team Member';
+        document.getElementById('team-tier').value = 'admin';
+      }
+      document.getElementById('modal-team-member').classList.remove('hidden');
+    };
+
+    window.closeTeamModal = function() {
+      document.getElementById('modal-team-member').classList.add('hidden');
+    };
+
+    window.handleTeamImageUpload = function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        document.getElementById('team-image-url').value = evt.target.result;
+        window.tgdToast('Portrait image loaded!', 'success');
+      };
+      reader.readAsDataURL(file);
+    };
+
+    document.getElementById('form-team-member').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('team-edit-id').value;
+      const tier = document.getElementById('team-tier').value;
+      const tierDeptAr = {
+        governance: 'مجلس الإدارة',
+        director: 'قادة الأقسام',
+        manager: 'المدراء التنفيذيون',
+        admin: 'الأعضاء والإداريون'
+      };
+      const data = {
+        name: document.getElementById('team-name').value.trim(),
+        nameAr: document.getElementById('team-name-ar').value.trim(),
+        tier: tier,
+        role: document.getElementById('team-role').value.trim(),
+        roleAr: document.getElementById('team-role-ar').value.trim(),
+        department: document.getElementById('team-dept').value.trim() || tier.toUpperCase(),
+        departmentAr: tierDeptAr[tier] || 'الأعضاء',
+        email: document.getElementById('team-email').value.trim() || 'info@tgd-doctors.org',
+        image: document.getElementById('team-image-url').value.trim() || 'assets/images/tgd-logo.png',
+        bio: document.getElementById('team-bio').value.trim() || 'عضو فاعل في مبادرة The Good Doctors - كلية الطب، جامعة اليرموك.'
+      };
+
+      if (editId) {
+        window.tgdStore.updateTeamMember(editId, data);
+        window.tgdToast('Team member updated!', 'success');
+      } else {
+        window.tgdStore.addTeamMember(data);
+        window.tgdToast('New team member added!', 'success');
+      }
+      window.closeTeamModal();
+      loadDashboardData();
+    });
+
+    // ----------------------------------------------------
+    // INTERACTIVE QUESTION BANK UPLOADER & CONVERTER (PDF / WORD ONLY)
+    // ----------------------------------------------------
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    async function extractTextFromPdfOrWord(file) {
+      const name = (file.name || '').toLowerCase();
+      if (!/\.(pdf|docx|doc)$/i.test(name)) {
+        throw new Error('Only PDF (.pdf) and Word (.doc, .docx) files are supported.');
+      }
+
+      const arrayBuffer = await file.arrayBuffer();
+
+      if (name.endsWith('.pdf')) {
+        if (!window.pdfjsLib) {
+          throw new Error('PDF reader library did not load. Please check your internet connection.');
+        }
+        const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const pagesText = [];
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+          const page = await pdf.getPage(pageNum);
+          const content = await page.getTextContent();
+          const linesMap = new Map();
+          for (const item of content.items) {
+            const str = (item.str || '').trim();
+            if (!str) continue;
+            const y = Math.round(item.transform[5] / 4) * 4;
+            if (!linesMap.has(y)) linesMap.set(y, []);
+            linesMap.get(y).push({ x: item.transform[4], str });
+          }
+          const sortedYs = Array.from(linesMap.keys()).sort((a, b) => b - a);
+          const pageLines = sortedYs.map(y =>
+            linesMap.get(y).sort((a, b) => a.x - b.x).map(i => i.str).join(' ')
+          );
+          pagesText.push(pageLines.join('\n'));
+        }
+        return pagesText.join('\n\n');
+      }
+
+      if (name.endsWith('.docx')) {
+        if (!window.mammoth) {
+          throw new Error('Word (.docx) reader library did not load. Please check your internet connection.');
+        }
+        const result = await window.mammoth.extractRawText({ arrayBuffer });
+        return result.value || '';
+      }
+
+      // Legacy binary .doc best-effort text extraction
+      const decoded = new TextDecoder('utf-8', { fatal: false }).decode(arrayBuffer);
+      return decoded.replace(/[^\x09\x0A\x0D\x20-\x7E\u0600-\u06FF]/g, ' ').replace(/[ ]{2,}/g, ' ');
+    }
+
+    window.populateQuizSubjects = function() {
+      const yearId = document.getElementById('quiz-upload-year').value;
+      const yearObj = window.tgdStore.getYearById(yearId);
+      const subSelect = document.getElementById('quiz-upload-subject');
+      if (!yearObj || !subSelect) return;
+      subSelect.innerHTML = yearObj.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    };
+
+    document.getElementById('quiz-upload-file').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) {
+        if (window.TGDAdminQBank) window.TGDAdminQBank.clearPending();
+        return;
+      }
+      const previewEl = document.getElementById('quiz-parse-preview');
+      previewEl.innerHTML = `<span class="text-slate-600 font-semibold">Reading "${file.name}"...</span>`;
+      try {
+        const rawText = await extractTextFromPdfOrWord(file);
+        const extracted = window.tgdStore.parseQuestionFileText(rawText);
+        const yearId = document.getElementById('quiz-upload-year').value;
+        const subSelect = document.getElementById('quiz-upload-subject');
+        const subjectId = subSelect.value;
+        const subjectName = subSelect.options[subSelect.selectedIndex]?.text || subjectId;
+
+        if (extracted.length > 0 && window.TGDAdminQBank) {
+          window.TGDAdminQBank.setPendingQuestions(extracted, yearId, subjectId, subjectName);
+        } else {
+          if (window.TGDAdminQBank) window.TGDAdminQBank.clearPending();
+          previewEl.innerHTML = `<span class="text-rose-600 font-bold">No valid MCQ questions detected in "${file.name}". Ensure questions have options (A/B/C/D or أ/ب/ج/د).</span>`;
+        }
+      } catch (err) {
+        if (window.TGDAdminQBank) window.TGDAdminQBank.clearPending();
+        previewEl.innerHTML = `<span class="text-rose-600 font-bold">${err.message}</span>`;
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('form-upload-quiz').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById('quiz-upload-file');
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      try {
+        let questions = window.TGDAdminQBank ? window.TGDAdminQBank.getPublishableQuestions() : [];
+        if (questions.length === 0) {
+          const rawText = await extractTextFromPdfOrWord(file);
+          questions = window.tgdStore.parseQuestionFileText(rawText);
+        }
+        if (questions.length === 0) {
+          window.tgdToast('No valid questions found in this PDF/Word file. Check Q: / A) B) C) D) / Answer: format.', 'error');
+          return;
+        }
+        const yearId = document.getElementById('quiz-upload-year').value;
+        const subSelect = document.getElementById('quiz-upload-subject');
+        const subjectId = subSelect.value;
+        const subjectName = subSelect.options[subSelect.selectedIndex].text;
+        const title = document.getElementById('quiz-upload-title').value.trim();
+        const displayMode = document.getElementById('quiz-display-mode')?.value || 'immediate';
+
+        window.tgdStore.addQuiz({
+          title,
+          academicYearId: yearId,
+          subjectId,
+          subjectName,
+          fileName: file.name,
+          displayMode,
+          questions
+        });
+
+        if (window.TGDAdminQBank) {
+          window.TGDAdminQBank.clearPending();
+          window.TGDAdminQBank.renderCentralQuestionBank();
+        }
+        document.getElementById('form-upload-quiz').reset();
+        populateQuizSubjects();
+        document.getElementById('quiz-parse-preview').textContent = 'Supports PDF (.pdf) and Word (.docx / .doc) files. Explanations are optional and can be generated with AI.';
+        window.tgdToast(`Imported ${questions.length} question(s) to Central Bank & published "${title}"!`, 'success');
+        loadDashboardData();
+      } catch (err) {
+        window.tgdToast(err.message || 'Failed to read PDF/Word file.', 'error');
+      }
+    });
+
+    window.renderQuizzesTable = renderQuizzesTable;
+
+    function renderQuizzesTable() {
+      const container = document.getElementById('admin-quizzes-table');
+      const countEl = document.getElementById('quizzes-catalog-count');
+      if (!container || !window.tgdStore) return;
+      const quizzes = window.tgdStore.getQuizzes();
+      countEl.textContent = quizzes.length;
+
+      if (quizzes.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">No question banks uploaded yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = quizzes.map(q => `
+        <div class="p-4 flex items-center justify-between gap-4 hover:bg-slate-50 transition">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-[#0B1B3D] truncate">${q.title}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">
+              <span class="text-teal-700 font-semibold">${q.academicYearId}</span> &bull;
+              <span>${q.subjectName}</span> &bull;
+              <span class="font-bold text-indigo-700">${q.questions.length} Questions</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="academic-year.html?year=${q.academicYearId}#quiz-section" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700">Open Quiz</a>
+            <button onclick="deleteQuizItem('${q.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-[11px] font-bold text-rose-700">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.deleteQuizItem = function(id) {
+      if (confirm('Delete this interactive question bank?')) {
+        window.tgdStore.deleteQuiz(id);
+        loadDashboardData();
+        window.tgdToast('Question bank removed.', 'info');
+      }
+    };
+
+  </script>
+</body>
+</html>

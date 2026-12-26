@@ -1,0 +1,16 @@
+# Clean URL redirects for Netlify
+/index.html   /            301
+/about.html   /about       301
+/news.html    /news        301
+/news-detail.html /news-detail 301
+/academic.html /academic   301
+/academic-year.html /academic-year 301
+/academic-resource.html /academic-resource 301
+/media.html   /media       301
+/reports.html /reports     301
+/events.html  /events      301
+/event-detail.html /event-detail 301
+/team.html    /team        301
+/join.html    /join        301
+/contact.html /contact     301
+/youtube      https://www.youtube.com/@thegooddoctors-tgd 302

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activity Story | TGD “ The Good Doctors</title>
+  <!-- Open Graph & Twitter Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Activity Story | TGD “ The Good Doctors" />
+  <meta property="og:description" content="The Good Doctors (TGD) — Jordanian Medical Student Platform." />
+  <meta property="og:url" content="https://tgd2026.netlify.app/news-detail" />
+  <!-- TODO: replace og:image with dedicated 1200x630 TGD social share image -->
+  <meta property="og:image" content="https://tgd2026.netlify.app/assets/images/tgd-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Activity Story | TGD “ The Good Doctors" />
+  <meta name="twitter:description" content="The Good Doctors (TGD) — Jordanian Medical Student Platform." />
+  <meta name="twitter:image" content="https://tgd2026.netlify.app/assets/images/tgd-logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tgd-theme.css" />
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-[#4B6B94] selection:text-white">
+
+  <!-- Header -->
+  <header id="tgd-header"></header>
+
+  <main>
+    <!-- Breadcrumb -->
+    <div class="bg-slate-50 border-b border-slate-200 py-3">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="tgd-breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/news">News & Activities</a>
+          <span>/</span>
+          <span id="breadcrumb-title" class="text-[#0B1B3D] font-bold truncate max-w-xs sm:max-w-md">Activity Story</span>
+        </nav>
+      </div>
+    </div>
+
+    <!-- ARTICLE WRAPPER -->
+    <article class="py-12 bg-white" id="activity-article-container">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header Meta -->
+        <div class="mb-8">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span id="detail-category" class="badge-pill bg-[#0B1B3D] text-white">Community Campaign</span>
+            <span id="detail-date" class="text-xs font-semibold text-slate-500">Nov 14, 2026</span>
+            <span class="text-slate-300">&bull;</span>
+            <span id="detail-readtime" class="text-xs font-semibold text-slate-500">4 min read</span>
+          </div>
+
+          <h1 id="detail-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B1B3D] tracking-tight leading-tight">
+            Loading activity story...
+          </h1>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-4 py-4 border-y border-slate-200 text-xs text-slate-600">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-[#0B1B3D] border border-slate-200">
+                TGD
+              </div>
+              <div>
+                <div class="font-bold text-[#0B1B3D]" id="detail-author">TGD Public Health Committee</div>
+                <div class="text-[11px] text-slate-400" id="detail-location">Amman, Jordan</div>
+              </div>
+            </div>
+
+            <!-- Share Buttons -->
+            <div class="flex items-center gap-2">
+              <span class="text-slate-400 font-medium">Share:</span>
+              <button onclick="shareLink()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#0B1B3D] font-semibold text-xs flex items-center gap-1 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span>Copy Link</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Cover Image -->
+        <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-200 mb-10 h-80 sm:h-[420px] bg-slate-100">
+          <img id="detail-cover-image" src="" alt="Activity Cover" class="w-full h-full object-cover" />
+        </div>
+
+        <!-- Article Rich Body -->
+        <div id="detail-content" class="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-4">
+          <!-- Injected via JS -->
+        </div>
+
+        <!-- Photo Gallery -->
+        <div class="mt-14 pt-10 border-t border-slate-200" id="detail-gallery-section">
+          <h3 class="text-xl font-bold text-[#0B1B3D] mb-4 flex items-center gap-2">
+            <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span>Photo Highlights from the Activity</span>
+          </h3>
+          <div id="detail-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Next / Back Actions -->
+        <div class="mt-12 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <a href="/news" class="btn-tgd-accent px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+            &larr; <span>Back to All Activities</span>
+          </a>
+          <a href="/join" class="btn-tgd-primary px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">
+            Volunteer for Future Campaigns &rarr;
+          </a>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- RELATED ACTIVITIES SLIDER -->
+    <section class="py-16 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-extrabold text-[#0B1B3D] mb-8">More Activities & News</h2>
+        <div id="related-news-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="tgd-footer"></footer>
+
+  <script src="assets/js/tgd-i18n.js"></script>
+  <script src="assets/js/tgd-data.js"></script>
+  <script src="assets/js/tgd-core.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const activityId = urlParams.get('id') || 'act-1';
+
+      if (!window.tgdStore) return;
+      const activity = window.tgdStore.getNewsById(activityId) || window.tgdStore.getNews()[0];
+
+      if (!activity) {
+        document.getElementById('detail-title').textContent = 'Activity Not Found';
+        return;
+      }
+
+      document.title = `${activity.title} | TGD “ The Good Doctors`;
+      document.getElementById('breadcrumb-title').textContent = activity.title;
+      document.getElementById('detail-category').textContent = activity.category;
+      document.getElementById('detail-date').textContent = activity.date;
+      document.getElementById('detail-readtime').textContent = activity.readTime || '4 min read';
+      document.getElementById('detail-title').textContent = activity.title;
+      document.getElementById('detail-author').textContent = activity.author;
+      document.getElementById('detail-location').textContent = activity.location;
+      document.getElementById('detail-cover-image').src = activity.image;
+      document.getElementById('detail-content').innerHTML = activity.content;
+
+      // Gallery
+      const galleryGrid = document.getElementById('detail-gallery-grid');
+      const gallerySection = document.getElementById('detail-gallery-section');
+      if (activity.gallery && activity.gallery.length > 0) {
+        galleryGrid.innerHTML = activity.gallery.map(imgUrl => `
+          <div class="h-44 rounded-xl overflow-hidden border border-slate-200 shadow-sm group">
+            <img src="${imgUrl}" alt="Gallery photo" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+        `).join('');
+      } else {
+        gallerySection.classList.add('hidden');
+      }
+
+      // Related
+      const relatedGrid = document.getElementById('related-news-grid');
+      const others = window.tgdStore.getNews().filter(n => n.id !== activity.id).slice(0, 3);
+      if (relatedGrid) {
+        relatedGrid.innerHTML = others.map(o => `
+          <article class="tgd-card bg-white rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div class="h-44 overflow-hidden bg-slate-100">
+              <img src="${o.image}" alt="${o.title}" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-teal-700 uppercase">${o.category}</span>
+                <h4 class="text-sm font-bold text-[#0B1B3D] mt-1 line-clamp-2 hover:text-[#4B6B94]">
+                  <a href="/news-detail?id=${o.id}">${o.title}</a>
+                </h4>
+              </div>
+              <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+                <span>${o.date}</span>
+                <a href="/news-detail?id=${o.id}" class="text-[#0B1B3D] font-bold hover:underline">Read &rarr;</a>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+    });
+
+    window.shareLink = function() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        window.tgdToast('Story link copied to clipboard!', 'success');
+      });
+    };
+  </script>
+</body>
+</html>
+

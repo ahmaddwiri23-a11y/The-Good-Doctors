@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News & Activities Center | TGD “ The Good Doctors</title>
+  <!-- Open Graph & Twitter Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="News & Activities Center | TGD “ The Good Doctors" />
+  <meta property="og:description" content="Explore the latest community health campaigns, clinical workshops, medical awareness days, and conferences organized by TGD “ The Good Doctors." />
+  <meta property="og:url" content="https://tgd2026.netlify.app/news" />
+  <!-- TODO: replace og:image with dedicated 1200x630 TGD social share image -->
+  <meta property="og:image" content="https://tgd2026.netlify.app/assets/images/tgd-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="News & Activities Center | TGD “ The Good Doctors" />
+  <meta name="twitter:description" content="Explore the latest community health campaigns, clinical workshops, medical awareness days, and conferences organized by TGD “ The Good Doctors." />
+  <meta name="twitter:image" content="https://tgd2026.netlify.app/assets/images/tgd-logo.png" />
+  <meta name="description" content="Explore the latest community health campaigns, clinical workshops, medical awareness days, and conferences organized by TGD “ The Good Doctors." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tgd-theme.css" />
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-[#4B6B94] selection:text-white">
+
+  <!-- Header -->
+  <header id="tgd-header"></header>
+
+  <main>
+    <!-- Breadcrumb -->
+    <div class="bg-slate-50 border-b border-slate-200 py-3">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="tgd-breadcrumb">
+          <a href="/" class="flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span>Home</span>
+          </a>
+          <span>/</span>
+          <span class="text-[#0B1B3D] font-bold">News & Activities</span>
+        </nav>
+      </div>
+    </div>
+
+    <!-- HERO & SEARCH BAR -->
+    <section class="py-14 bg-gradient-to-b from-slate-50 to-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="badge-pill bg-teal-100 text-teal-800 border border-teal-200 mb-3">Community & Action</span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-[#0B1B3D] tracking-tight">
+            News & Activities Center
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+            From free rural clinics and public diabetes screenings to hands-on surgical bootcamps and scientific symposia—witness how our student doctors create measurable real-world change.
+          </p>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="mt-8 flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
+          <!-- Live Search Input -->
+          <div class="relative flex-1 max-w-lg">
+            <input 
+              type="text" 
+              id="news-search-input" 
+              placeholder="Search news by topic, title, or location..." 
+              class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:border-[#0B1B3D] focus:ring-2 focus:ring-[#0B1B3D]/10 outline-none text-sm transition font-medium"
+            />
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+
+          <!-- Quick Stats Badge -->
+          <div class="flex items-center gap-3 text-xs text-slate-500">
+            <span id="news-count-badge" class="font-bold text-[#0B1B3D] bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+              Showing All Activities
+            </span>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="mt-6 flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none" id="news-category-filters">
+          <button class="category-pill active px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-[#0B1B3D] text-white transition shadow-sm" data-cat="all">
+            All Activities
+          </button>
+          <button class="category-pill px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition" data-cat="Community Health Campaigns">
+            Health Campaigns
+          </button>
+          <button class="category-pill px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition" data-cat="Workshops & Training">
+            Workshops & Training
+          </button>
+          <button class="category-pill px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition" data-cat="Conferences & Events">
+            Conferences & Symposia
+          </button>
+          <button class="category-pill px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition" data-cat="Volunteering">
+            Volunteering Drives
+          </button>
+          <button class="category-pill px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition" data-cat="Academic Milestones">
+            Academic Milestones
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED STORY HERO (Top Highlight) -->
+    <section class="py-12 bg-white" id="news-featured-hero-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="featured-story-banner">
+          <!-- Populated by JS with act-1 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS CARDS GRID -->
+    <section class="py-8 pb-24 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-2xl font-extrabold text-[#0B1B3D]" id="news-grid-heading">All Activities & Stories</h2>
+          <span class="text-xs text-slate-500 font-medium">Click on any card to read full story & outcomes</span>
+        </div>
+
+        <div id="news-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="news-empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
+          <svg class="w-12 h-12 text-slate-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+          <h3 class="text-base font-bold text-slate-700">No activities match your search</h3>
+          <p class="text-xs text-slate-500 mt-1">Try selecting a different category or clearing search keywords.</p>
+          <button id="reset-news-filters" class="mt-4 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 rounded-lg">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="tgd-footer"></footer>
+
+  <script src="assets/js/tgd-i18n.js"></script>
+  <script src="assets/js/tgd-data.js"></script>
+  <script src="assets/js/tgd-core.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let currentCategory = 'all';
+      let searchQuery = '';
+
+      const searchInput = document.getElementById('news-search-input');
+      const catButtons = document.querySelectorAll('#news-category-filters .category-pill');
+      const countBadge = document.getElementById('news-count-badge');
+      const grid = document.getElementById('news-cards-grid');
+      const heroBanner = document.getElementById('featured-story-banner');
+      const emptyState = document.getElementById('news-empty-state');
+      const resetButton = document.getElementById('reset-news-filters');
+
+      function renderNews() {
+        if (!window.tgdStore) return;
+        const allNews = window.tgdStore.getNews();
+
+        // Filter
+        const filtered = allNews.filter(n => {
+          const matchCat = (currentCategory === 'all') || (n.category === currentCategory);
+          const exc = (n.excerpt || n.summary || '').toLowerCase();
+          const matchQuery = !searchQuery || 
+            n.title.toLowerCase().includes(searchQuery) ||
+            exc.includes(searchQuery) ||
+            n.category.toLowerCase().includes(searchQuery) ||
+            (n.location && n.location.toLowerCase().includes(searchQuery));
+          return matchCat && matchQuery;
+        });
+
+        countBadge.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'Activity' : 'Activities'}`;
+
+        // Top Highlight (Hero Banner) if on "all" and no search
+        if (currentCategory === 'all' && !searchQuery && allNews.length > 0) {
+          const top = allNews[0];
+          heroBanner.parentElement.parentElement.classList.remove('hidden');
+          heroBanner.innerHTML = `
+            <div class="tgd-card rounded-3xl overflow-hidden bg-white border border-slate-200 grid grid-cols-1 lg:grid-cols-12 shadow-md">
+              <div class="lg:col-span-7 relative h-72 sm:h-96 lg:h-auto overflow-hidden">
+                <img src="${top.image}" alt="${top.title}" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent lg:hidden"></div>
+                <span class="absolute top-4 left-4 px-3 py-1 bg-[#0B1B3D] text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-md">
+                  ★ Featured Milestone
+                </span>
+              </div>
+              <div class="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-2 text-xs font-semibold text-teal-600 mb-2">
+                    <span>${top.category}</span> &bull; <span>${top.date}</span>
+                  </div>
+                  <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B1B3D] tracking-tight leading-snug hover:text-[#4B6B94] transition">
+                    <a href="/news-detail?id=${top.id}">${top.title}</a>
+                  </h2>
+                  <p class="text-sm text-slate-600 mt-4 leading-relaxed line-clamp-3">
+                    ${top.excerpt || top.summary || ''}
+                  </p>
+                  <div class="mt-5 flex items-center gap-4 text-xs text-slate-500 font-medium">
+                    <span class="flex items-center gap-1">
+                      <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                      ${top.location || 'إربد، الأردن'}
+                    </span>
+                    <span class="flex items-center gap-1">
+                      <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                      ${top.readTime || '4 min read'}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-400">By ${top.author || 'TGD Team'}</span>
+                  <a href="/news-detail?id=${top.id}" class="btn-tgd-primary px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                    <span>Read Full Story</span> &rarr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          heroBanner.parentElement.parentElement.classList.add('hidden');
+        }
+
+        // Render Grid
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+          grid.innerHTML = filtered.map(n => `
+            <article class="tgd-card bg-white rounded-2xl overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative h-52 overflow-hidden bg-slate-100">
+                  <img src="${n.image}" alt="${n.title}" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" loading="lazy" />
+                  <span class="absolute top-3 left-3 bg-[#0B1B3D]/90 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">
+                    ${n.category}
+                  </span>
+                </div>
+                <div class="p-6">
+                  <div class="text-xs font-medium text-slate-400 flex items-center gap-2 mb-2">
+                    <span>${n.date}</span> &bull; <span>${n.readTime || '4 min read'}</span>
+                  </div>
+                  <h3 class="text-lg font-bold text-[#0B1B3D] line-clamp-2 hover:text-[#4B6B94] transition">
+                    <a href="/news-detail?id=${n.id}">${n.title}</a>
+                  </h3>
+                  <p class="text-xs text-slate-600 mt-2.5 line-clamp-3 leading-relaxed">
+                    ${n.excerpt || n.summary || ''}
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-6 pt-0">
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
+                  <span class="text-slate-400 truncate max-w-[150px]">${(n.location || 'إربد').split(',')[0]}</span>
+                  <a href="/news-detail?id=${n.id}" class="text-teal-700 hover:text-teal-900 flex items-center gap-1 group">
+                    <span>Read Article</span>
+                    <span class="transform group-hover:translate-x-1 transition">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          `).join('');
+        }
+      }
+
+      // Filter Pill Clicks
+      catButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          catButtons.forEach(b => {
+            b.classList.remove('bg-[#0B1B3D]', 'text-white', 'shadow-sm', 'active');
+            b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+          });
+          btn.classList.add('bg-[#0B1B3D]', 'text-white', 'shadow-sm', 'active');
+          btn.classList.remove('bg-white', 'text-slate-700', 'border');
+
+          currentCategory = btn.getAttribute('data-cat');
+          renderNews();
+        });
+      });
+
+      // Search query input
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        renderNews();
+      });
+
+      // Reset
+      if (resetButton) {
+        resetButton.addEventListener('click', () => {
+          searchInput.value = '';
+          searchQuery = '';
+          const allBtn = document.querySelector('[data-cat="all"]');
+          if (allBtn) allBtn.click();
+        });
+      }
+
+      renderNews();
+    });
+  </script>
+</body>
+</html>
+

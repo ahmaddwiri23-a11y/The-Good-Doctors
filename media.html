@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Video Hub & Lecture Library | TGD – The Good Doctors</title>
+  <!-- Open Graph & Twitter Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="YouTube Video Hub & Lecture Library | TGD – The Good Doctors" />
+  <meta property="og:description" content="Watch accredited medical lectures, clinical skill tutorials, awareness drives, and AI conference highlights directly inside the platform from official channel @thegooddoctors-tgd." />
+  <meta property="og:url" content="https://tgd2026.netlify.app/media" />
+  <!-- TODO: replace og:image with dedicated 1200x630 TGD social share image -->
+  <meta property="og:image" content="https://tgd2026.netlify.app/assets/images/tgd-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="YouTube Video Hub & Lecture Library | TGD – The Good Doctors" />
+  <meta name="twitter:description" content="Watch accredited medical lectures, clinical skill tutorials, awareness drives, and AI conference highlights directly inside the platform from official channel @thegooddoctors-tgd." />
+  <meta name="twitter:image" content="https://tgd2026.netlify.app/assets/images/tgd-logo.png" />
+  <meta name="description" content="Watch accredited medical lectures, clinical skill tutorials, awareness drives, and AI conference highlights directly inside the platform from official channel @thegooddoctors-tgd." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tgd-theme.css" />
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-[#4B6B94] selection:text-white">
+
+  <!-- Header -->
+  <header id="tgd-header"></header>
+
+  <main>
+    <!-- Breadcrumb -->
+    <div class="bg-slate-50 border-b border-slate-200 py-3">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="tgd-breadcrumb">
+          <a href="/" data-i18n="nav_home">Home</a>
+          <span>/</span>
+          <span class="text-[#0B1B3D] font-bold" data-i18n="nav_media">Videos & Media</span>
+        </nav>
+      </div>
+    </div>
+
+    <!-- HERO & CHANNEL SPOTLIGHT SECTION -->
+    <section class="py-12 bg-gradient-to-b from-slate-50 via-white to-white border-b border-slate-200 relative overflow-hidden">
+      <div class="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700">
+              <span class="w-2 h-2 rounded-full bg-rose-600 animate-pulse"></span>
+              <span class="font-bold">In-Platform YouTube Video Hub</span>
+              <span class="text-slate-300">|</span>
+              <span class="font-mono text-slate-600">@thegooddoctors-tgd</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B1B3D] tracking-tight leading-tight">
+              المكتبة المرئية وقناة اليوتيوب الرسمية
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+              تصفح وشاهد المحاضرات الطبية المعتمدة، وورش المهارات السريرية، ومؤتمر الذكاء الاصطناعي TARGET مباشرة داخل الموقع دون الحاجة لمغادرة المنصة.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-4">
+              <button onclick="scrollToTheater()" class="px-6 py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2.5 shadow-md hover:shadow-lg transition">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span>ابدأ المشاهدة في المشغل المدمج</span> &darr;
+              </button>
+              <span class="text-xs text-slate-500 font-medium">مشاهدة مباشرة بدون إعلانات خارجية أو إعادة توجيه.</span>
+            </div>
+          </div>
+
+          <!-- Channel Stats Card -->
+          <div class="lg:col-span-4">
+            <div class="bg-gradient-to-br from-[#0B1B3D] to-[#16284F] text-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-700 relative overflow-hidden">
+              <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-rose-500/10 rounded-full blur-2xl pointer-events-none"></div>
+              
+              <div class="flex items-center gap-3 pb-4 border-b border-white/10">
+                <div class="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center font-black shadow-md">
+                  <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm text-white">The Good Doctors</h4>
+                  <p class="text-xs text-rose-300 font-mono">@thegooddoctors-tgd</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 pt-4 text-center">
+                <div>
+                  <div class="text-2xl font-black text-white">3.3K+</div>
+                  <div class="text-[10px] uppercase font-bold text-slate-300 mt-0.5">مشترك</div>
+                </div>
+                <div>
+                  <div class="text-2xl font-black text-teal-300">+429K</div>
+                  <div class="text-[10px] uppercase font-bold text-slate-300 mt-0.5">مشاهدة</div>
+                </div>
+                <div>
+                  <div class="text-2xl font-black text-rose-400">1,090+</div>
+                  <div class="text-[10px] uppercase font-bold text-slate-300 mt-0.5">فيديو</div>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+                <span>المحتوى متاح مجاناً لجميع طلبة الطب</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- IN-PLATFORM EMBEDDED THEATER PLAYER SECTION                     -->
+    <!-- ============================================================== -->
+    <section class="py-12 bg-slate-900 text-white border-y border-slate-800" id="theater-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-rose-500 animate-ping"></span>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Now Playing In-Platform</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white" id="theater-title">
+                Pathology (Ramaq) - Cellular Responses and Adaptations to Stress
+              </h2>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs text-slate-400">
+            <span id="theater-lecturer" class="font-bold text-teal-300">The Good Doctors (@thegooddoctors-TGD)</span>
+            <span>•</span>
+            <span id="theater-duration">Lecture</span>
+            <span>•</span>
+            <span id="theater-views" class="text-rose-400 font-semibold">Official Channel</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Screen Player -->
+          <div class="lg:col-span-8">
+            <div class="relative aspect-video w-full rounded-3xl overflow-hidden bg-black shadow-2xl border border-slate-800">
+              <iframe 
+                id="main-theater-frame"
+                src="https://www.youtube.com/embed/4joADXu6D9Q?rel=0" 
+                class="w-full h-full border-0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+              </iframe>
+            </div>
+
+            <div class="p-4 bg-white/5 rounded-2xl border border-white/10 mt-4 text-xs text-slate-300 leading-relaxed" id="theater-desc">
+              محاضرة رسمية من قناة The Good Doctors الرسمية (@thegooddoctors-TGD).
+            </div>
+          </div>
+
+          <!-- Featured Queue / Fast Switcher -->
+          <div class="lg:col-span-4 bg-white/5 rounded-3xl border border-white/10 p-5 space-y-3">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10">
+              <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                <svg class="w-4 h-4 text-rose-500 fill-current" viewBox="0 0 24 24"><path d="M19 15v-3h-2v3h-3v2h3v3h2v-3h3v-2h-3zM4 6h16v2H4zm0 5h10v2H4zm0 5h10v2H4z"/></svg>
+                <span>قائمة التشغيل المباشرة</span>
+              </h4>
+              <span class="text-[11px] font-mono text-teal-400">انقر للتشغيل فوراً</span>
+            </div>
+
+            <div class="space-y-2 max-h-[440px] overflow-y-auto pr-1 scrollbar-none" id="theater-quick-queue">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- VIDEO GALLERY, SEARCH & PLAYLIST BROWSING                      -->
+    <!-- ============================================================== -->
+    <section class="py-14 bg-slate-50 min-h-[500px]" id="gallery-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Search & Filter Controls -->
+        <div class="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between mb-8">
+          <div class="relative flex-1 max-w-lg">
+            <input 
+              type="text" 
+              id="video-search-input" 
+              placeholder="ابحث عن محاضرة، ورشة سريرية، أو حملة توعوية..." 
+              class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:border-[#0B1B3D] focus:ring-2 focus:ring-[#0B1B3D]/10 outline-none text-sm transition font-medium bg-white"
+            />
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+
+          <span id="video-count-badge" class="font-bold text-xs text-[#0B1B3D] bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm self-start sm:self-auto">
+            جميع الفيديوهات
+          </span>
+        </div>
+
+        <!-- Category Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-4 scrollbar-none mb-8" id="video-category-filters">
+          <button class="vid-cat-btn active px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-[#0B1B3D] text-white shadow-sm transition" data-cat="all">
+            جميع الفيديوهات
+          </button>
+          <button class="vid-cat-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition" data-cat="ai">
+            الذكاء الاصطناعي (TARGET)
+          </button>
+          <button class="vid-cat-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition" data-cat="lectures">
+            المحاضرات والشروحات الطبية
+          </button>
+          <button class="vid-cat-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition" data-cat="workshops">
+            الورش والمهارات السريرية (OSCE)
+          </button>
+          <button class="vid-cat-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition" data-cat="awareness">
+            الحملات التوعوية والميدانية
+          </button>
+          <button class="vid-cat-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition" data-cat="highlights">
+            الندوات واللقاءات الإرشادية (JAPA)
+          </button>
+        </div>
+
+        <!-- Video Cards Grid -->
+        <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Injected via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="video-empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
+          <svg class="w-12 h-12 text-slate-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <h3 class="text-base font-bold text-slate-700">لم يتم العثور على فيديوهات مطابقة</h3>
+          <p class="text-xs text-slate-500 mt-1">جرب كلمات بحث أخرى أو اختر تصنيفاً مختلفاً من القائمة أعلاه.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- IN-PLATFORM FULLSCREEN MODAL PLAYER (Optional Fullscreen Watching) -->
+    <div id="video-player-modal" class="fixed inset-0 z-50 hidden bg-[#0B1B3D]/80 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-2xl max-w-4xl w-full border border-slate-700">
+        <div class="p-4 bg-slate-950 flex items-center justify-between text-xs border-b border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+            <span class="font-bold text-white" id="modal-video-title">YouTube Player</span>
+          </div>
+          <button onclick="closeVideoModal()" class="text-slate-400 hover:text-white font-bold text-lg">✕</button>
+        </div>
+        <div class="relative aspect-video w-full bg-black">
+          <iframe id="modal-video-iframe" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="tgd-footer"></footer>
+
+  <script src="assets/js/tgd-data.js"></script>
+  <script src="assets/js/tgd-i18n.js"></script>
+  <script src="assets/js/tgd-core.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let currentCategory = 'all';
+      let searchQuery = '';
+
+      const searchInput = document.getElementById('video-search-input');
+      const countBadge = document.getElementById('video-count-badge');
+      const grid = document.getElementById('videos-grid');
+      const emptyState = document.getElementById('video-empty-state');
+      const quickQueue = document.getElementById('theater-quick-queue');
+
+      function playInTheater(v) {
+        const frame = document.getElementById('main-theater-frame');
+        frame.src = `https://www.youtube.com/embed/${v.youtubeId}?autoplay=1&rel=0`;
+        document.getElementById('theater-title').textContent = v.titleAr || v.title;
+        document.getElementById('theater-lecturer').textContent = v.speaker;
+        document.getElementById('theater-duration').textContent = v.duration;
+        document.getElementById('theater-views').textContent = `${v.views} مشاهدة`;
+        document.getElementById('theater-desc').textContent = v.description;
+        scrollToTheater();
+        window.tgdToast(`تشغيل: ${v.titleAr || v.title}`, 'info');
+      }
+
+      window.playVideoDirectly = function(id) {
+        const v = window.tgdStore.getVideoById(id);
+        if (v) playInTheater(v);
+      };
+
+      window.scrollToTheater = function() {
+        const el = document.getElementById('theater-section');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      function renderMedia() {
+        if (!window.tgdStore) return;
+        const allVideos = window.tgdStore.getVideos();
+
+        // Render Quick Queue in Theater
+        if (quickQueue && allVideos.length > 0) {
+          quickQueue.innerHTML = allVideos.map((v, idx) => `
+            <div class="p-2.5 rounded-xl bg-white/5 hover:bg-white/15 transition cursor-pointer flex items-center gap-3 border border-white/5 ${idx === 0 ? 'border-rose-500/40 bg-white/10' : ''}" onclick="playVideoDirectly('${v.id}')">
+              <div class="relative w-16 h-11 rounded-lg overflow-hidden bg-black shrink-0">
+                <img src="${v.thumbnail}" alt="${v.title}" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                  <svg class="w-3.5 h-3.5 text-white fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white line-clamp-1">${v.titleAr || v.title}</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">${v.duration} • ${v.views} views</div>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        // Filter Grid
+        const filtered = allVideos.filter(v => {
+          const matchCat = (currentCategory === 'all') || (v.category === currentCategory);
+          const q = searchQuery.toLowerCase();
+          const matchQuery = !q || 
+            (v.title && v.title.toLowerCase().includes(q)) ||
+            (v.titleAr && v.titleAr.toLowerCase().includes(q)) ||
+            (v.description && v.description.toLowerCase().includes(q)) ||
+            (v.speaker && v.speaker.toLowerCase().includes(q));
+          return matchCat && matchQuery;
+        });
+
+        countBadge.textContent = `عرض ${filtered.length} ${filtered.length === 1 ? 'فيديو' : 'فيديوهات'}`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+          grid.innerHTML = filtered.map(v => `
+            <div class="tgd-card bg-white rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group shadow-sm border border-slate-200 hover:shadow-md transition" onclick="playVideoDirectly('${v.id}')">
+              <div>
+                <!-- Video Thumbnail with Play Button Overlay -->
+                <div class="relative aspect-video overflow-hidden bg-slate-900">
+                  <img src="${v.thumbnail}" alt="${v.title}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 opacity-95" loading="lazy" />
+                  
+                  <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition flex items-center justify-center">
+                    <div class="w-12 h-12 rounded-full bg-rose-600/95 text-white flex items-center justify-center shadow-lg transform transition-transform group-hover:scale-110">
+                      <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                  </div>
+
+                  <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/80 text-white font-mono text-[11px] font-bold">
+                    ${v.duration}
+                  </span>
+                </div>
+
+                <div class="p-5">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2 py-0.5 rounded">
+                      ${v.category}
+                    </span>
+                    <span class="text-xs text-slate-400 font-medium">${v.date}</span>
+                  </div>
+
+                  <h3 class="text-base font-bold text-[#0B1B3D] line-clamp-2 group-hover:text-rose-600 transition leading-snug">
+                    ${v.titleAr || v.title}
+                  </h3>
+
+                  <p class="text-xs text-slate-500 mt-2 line-clamp-2 leading-relaxed">
+                    ${v.description}
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-5 pt-0">
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+                  <span class="text-slate-400 truncate max-w-[150px]">${v.speaker}</span>
+                  <span class="text-rose-600 flex items-center gap-1">
+                    <span>تشغيل الآن</span> &rarr;
+                  </span>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      renderMedia();
+
+      // Search input
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim();
+        renderMedia();
+      });
+
+      // Category click
+      document.querySelectorAll('.vid-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.vid-cat-btn').forEach(b => {
+            b.className = 'vid-cat-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition';
+          });
+          btn.className = 'vid-cat-btn active px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-[#0B1B3D] text-white shadow-sm transition';
+          currentCategory = btn.getAttribute('data-cat');
+          renderMedia();
+        });
+      });
+    });
+
+    window.closeVideoModal = function() {
+      const modal = document.getElementById('video-player-modal');
+      const iframe = document.getElementById('modal-video-iframe');
+      iframe.src = '';
+      modal.classList.add('hidden');
+    };
+  </script>
+</body>
+</html>
