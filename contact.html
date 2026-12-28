@@ -61,10 +61,9 @@
             <h2 class="text-2xl font-extrabold text-[#0B1B3D] mb-1">Send an Official Inquiry</h2>
             <p class="text-xs text-slate-500 mb-8">Our communications team responds within 24 to 48 hours.</p>
 
-            <form id="tgd-contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-6">
-              <input type="hidden" name="form-name" value="contact" />
-              <p class="hidden">
-                <label>Don’t fill this out if you're human: <input name="bot-field" /></label>
+            <form id="tgd-contact-form" name="contact" method="POST" class="space-y-6">
+              <p class="hidden" aria-hidden="true">
+                <label>Don’t fill this out if you're human: <input id="contact-bot-field" name="bot-field" tabindex="-1" autocomplete="off" /></label>
               </p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
@@ -152,6 +151,7 @@
   <script src="assets/js/tgd-i18n.js"></script>
   <script src="assets/js/tgd-data.js"></script>
   <script src="assets/js/tgd-core.js"></script>
+  <script src="assets/js/tgd-supabase.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const listEl = document.getElementById('contact-find-us-list');
@@ -175,33 +175,95 @@
       }
     });
 
-    document.getElementById('tgd-contact-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const form = e.target;
-      const btn = document.getElementById('contact-submit-btn');
-      const name = document.getElementById('contact-name').value;
-      const purpose = document.getElementById('contact-purpose').value;
+    (function initContactFormSubmission() {
+      const form = document.getElementById('tgd-contact-form');
+      if (!form) return;
 
-      btn.disabled = true;
-      btn.textContent = 'Sending...';
+      let isSubmitting = false;
 
-      try {
-        const formData = new FormData(form);
-        const res = await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(formData).toString()
-        });
-        if (!res.ok) throw new Error('Network response was not ok');
-        window.tgdToast(`Thank you, ${name}! Your inquiry regarding "${purpose}" has been sent.`, 'success');
-        form.reset();
-      } catch (err) {
-        window.tgdToast('Unable to send message right now. Please email us directly at thegooddoctors20@gmail.com.', 'error');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Transmit Message →';
-      }
-    });
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isSubmitting) return;
+
+        const isAr = (window.tgdI18n && window.tgdI18n.getLang() === 'ar') || document.documentElement.dir === 'rtl';
+        const btn = document.getElementById('contact-submit-btn');
+
+        // Hidden honeypot check: silently ignore automated bot submissions
+        const botField = form.querySelector('input[name="bot-field"]');
+        if (botField && botField.value.trim() !== '') {
+          form.reset();
+          return;
+        }
+
+        const name = (document.getElementById('contact-name')?.value || '').trim();
+        const email = (document.getElementById('contact-email')?.value || '').trim();
+        const inquiryPurpose = (document.getElementById('contact-purpose')?.value || '').trim();
+        const phone = (document.getElementById('contact-phone')?.value || '').trim();
+        const message = (document.getElementById('contact-message')?.value || '').trim();
+
+        if (!name || !email || !inquiryPurpose || !message) {
+          if (window.tgdToast) {
+            window.tgdToast(
+              isAr
+                ? 'يرجى تعبئة جميع الحقول المطلوبة قبل الإرسال.'
+                : 'Please fill in all required fields before submitting.',
+              'error'
+            );
+          }
+          return;
+        }
+
+        isSubmitting = true;
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = isAr ? 'جاري الإرسال...' : 'Sending...';
+        }
+
+        try {
+          if (!window.tgdSupabase || typeof window.tgdSupabase.submitContactMessage !== 'function') {
+            throw new Error('Supabase client is not loaded.');
+          }
+
+          await window.tgdSupabase.submitContactMessage({
+            name,
+            email,
+            phone: phone || null,
+            inquiry_purpose: inquiryPurpose,
+            message
+          });
+
+          if (window.tgdToast) {
+            window.tgdToast(
+              isAr
+                ? `شكراً لك يا ${name}! تم استلام رسالتك بنجاح وسنتواصل معك قريباً.`
+                : `Thank you, ${name}! Your inquiry regarding "${inquiryPurpose}" has been sent.`,
+              'success'
+            );
+          }
+          form.reset();
+        } catch (err) {
+          if (window.tgdToast) {
+            const isUnconfigured = err && err.code === 'SUPABASE_NOT_CONFIGURED';
+            window.tgdToast(
+              isUnconfigured
+                ? (isAr
+                    ? 'لم يتم ضبط إعدادات Supabase بعد. يرجى إضافة رابط المشروع والمفتاح العام في tgd-supabase.js.'
+                    : 'Supabase is not configured yet. Please add your Project URL and Publishable Key in tgd-supabase.js.')
+                : (isAr
+                    ? 'تعذّر إرسال الرسالة حالياً. يرجى مراسلتنا مباشرة على thegooddoctors20@gmail.com.'
+                    : 'Unable to send message right now. Please email us directly at thegooddoctors20@gmail.com.'),
+              'error'
+            );
+          }
+        } finally {
+          isSubmitting = false;
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = isAr ? 'إرسال الرسالة ←' : 'Transmit Message →';
+          }
+        }
+      });
+    })();
   </script>
 </body>
 </html>
