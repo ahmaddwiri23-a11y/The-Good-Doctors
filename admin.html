@@ -1970,13 +1970,22 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
               <div><strong>Email:</strong> ${a.email}</div>
               <div><strong>Phone:</strong> ${a.phone}</div>
-              <div><strong>Target Dept:</strong> <span class="text-teal-700 font-bold">${a.preferredDepartment}</span></div>
+              <div><strong>Department(s):</strong> <span class="text-teal-700 font-bold">${a.preferredDepartment || (Array.isArray(a.departments) ? a.departments.join(', ') : '')}</span></div>
             </div>
 
-            <div class="text-xs text-slate-600 leading-relaxed bg-white p-3 rounded-xl border border-slate-200">
-              <strong class="text-slate-800">Motivation Statement:</strong> ${a.motivation}
-              ${a.skills && a.skills.length > 0 ? `<div class="mt-2 flex gap-1">${a.skills.map(s => `<span class="bg-blue-50 text-blue-800 px-2 py-0.5 rounded text-[10px] font-semibold">${s}</span>`).join('')}</div>` : ''}
-            </div>
+            ${a.cvFileName ? `
+              <div class="text-xs text-slate-700 bg-emerald-50/70 px-3 py-2 rounded-xl border border-emerald-200 flex items-center justify-between gap-2">
+                <span><strong>CV Attached:</strong> ${a.cvFileName} ${a.cvFileSize ? `(${a.cvFileSize})` : ''}</span>
+                ${a.cvDataUrl ? `<a href="${a.cvDataUrl}" download="${a.cvFileName}" class="text-teal-700 font-bold hover:underline">Download CV &darr;</a>` : ''}
+              </div>
+            ` : ''}
+
+            ${a.motivation || (a.skills && a.skills.length > 0) ? `
+              <div class="text-xs text-slate-600 leading-relaxed bg-white p-3 rounded-xl border border-slate-200">
+                ${a.motivation ? `<strong class="text-slate-800">Motivation Statement:</strong> ${a.motivation}` : ''}
+                ${a.skills && a.skills.length > 0 ? `<div class="mt-2 flex flex-wrap gap-1">${a.skills.map(s => `<span class="bg-blue-50 text-blue-800 px-2 py-0.5 rounded text-[10px] font-semibold">${s}</span>`).join('')}</div>` : ''}
+              </div>
+            ` : ''}
           </div>
         `).join('');
       }

@@ -51,10 +51,23 @@
 
     <!-- HERO SECTION -->
     <section class="relative pt-12 pb-24 lg:pt-20 lg:pb-32 overflow-hidden bg-gradient-to-b from-slate-50 via-white to-white">
-      <!-- Background Ambient Glow & Grid -->
+      <!-- Background Ambient Glow, Grid & Animated Medical ECG Motion Graphic -->
       <div class="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none"></div>
-      <div class="absolute top-0 right-1/4 w-96 h-96 bg-blue-100/60 rounded-full blur-3xl -z-10 pointer-events-none"></div>
-      <div class="absolute top-1/3 left-10 w-72 h-72 bg-teal-100/50 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+      <div class="absolute top-0 right-1/4 w-96 h-96 bg-blue-100/60 rounded-full blur-3xl -z-10 pointer-events-none tgd-pulse-soft"></div>
+      <div class="absolute top-1/3 left-10 w-72 h-72 bg-teal-100/50 rounded-full blur-3xl -z-10 pointer-events-none tgd-pulse-soft"></div>
+
+      <!-- Subtle Animated ECG Heartbeat Pulse Line across Hero -->
+      <svg class="absolute bottom-6 left-0 w-full h-24 opacity-30 pointer-events-none select-none" viewBox="0 0 1200 120" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="tgdEcgGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#0B1B3D" stop-opacity="0" />
+            <stop offset="25%" stop-color="#4B6B94" stop-opacity="0.7" />
+            <stop offset="65%" stop-color="#0D9488" stop-opacity="0.95" />
+            <stop offset="100%" stop-color="#0D9488" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path class="tgd-ecg-line" d="M0 70 L210 70 L235 70 L250 45 L262 92 L278 18 L294 102 L310 62 L328 70 L560 70 L585 70 L600 48 L612 90 L628 22 L644 100 L660 64 L678 70 L920 70 L945 70 L960 46 L972 90 L988 20 L1004 100 L1020 63 L1038 70 L1200 70" stroke="url(#tgdEcgGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -117,12 +130,33 @@
             </div>
           </div>
 
-          <!-- Hero Official Brand Logo -->
-          <div class="lg:col-span-5 flex items-center justify-center">
+          <!-- Hero Official Brand Logo with Subtle Motion Graphics -->
+          <div class="lg:col-span-5 relative flex items-center justify-center py-6">
+            <!-- Rotating Subtle Orbital Rings & Medical Accent Nodes -->
+            <svg class="absolute w-[340px] h-[340px] sm:w-[430px] sm:h-[430px] pointer-events-none select-none opacity-65" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+              <g class="tgd-orbit-spin">
+                <circle cx="210" cy="210" r="185" stroke="#4B6B94" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="6 8" />
+                <circle cx="210" cy="25" r="5" fill="#0D9488" fill-opacity="0.65" />
+                <circle cx="395" cy="210" r="3.5" fill="#0B1B3D" fill-opacity="0.45" />
+              </g>
+              <g class="tgd-orbit-spin-rev">
+                <circle cx="210" cy="210" r="142" stroke="#0D9488" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 10" />
+                <circle cx="68" cy="210" r="4" fill="#4B6B94" fill-opacity="0.55" />
+              </g>
+            </svg>
+
+            <!-- Floating Minimal Medical Cross & Pulse Accent Icons -->
+            <div class="hidden sm:flex absolute top-4 right-8 w-9 h-9 rounded-xl bg-teal-50/90 border border-teal-200/70 text-teal-600 items-center justify-center shadow-sm tgd-float-slow pointer-events-none" aria-hidden="true">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 5v14m-7-7h14"/></svg>
+            </div>
+            <div class="hidden sm:flex absolute bottom-6 left-6 w-10 h-10 rounded-xl bg-blue-50/90 border border-blue-200/70 text-[#0B1B3D] items-center justify-center shadow-sm tgd-float-reverse pointer-events-none" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+            </div>
+
             <img
               src="assets/images/tgd-logo.png"
               alt="TGD – The Good Doctors Official Logo"
-              class="w-full max-w-[420px] h-auto object-contain mx-auto"
+              class="relative z-10 w-full max-w-[400px] h-auto object-contain mx-auto tgd-float-slow"
             />
           </div>
 
@@ -302,7 +336,7 @@
 
             <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
               <div class="text-xs text-rose-200">
-                <strong class="text-white text-sm">3.3K+</strong> Subs • <strong class="text-white text-sm">+429K</strong> Views
+                <strong class="text-white text-sm" data-counter>3.3K+</strong> Subs • <strong class="text-white text-sm" data-counter>+429K</strong> Views
               </div>
               <a href="/media" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-md transition">
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
@@ -329,7 +363,7 @@
 
             <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
               <div class="text-xs text-teal-200">
-                <strong class="text-white text-sm">36</strong> Activities • <strong class="text-white text-sm">+570</strong> Vol. Hours
+                <strong class="text-white text-sm" data-counter>36</strong> Activities • <strong class="text-white text-sm" data-counter>+570</strong> Vol. Hours
               </div>
               <a href="/reports" class="px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-900 font-bold text-xs uppercase tracking-wider shadow-md transition">
                 <span>استكشف سجل الإنجازات والأثر</span> &rarr;

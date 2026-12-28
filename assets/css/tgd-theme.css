@@ -19,6 +19,8 @@
   --tgd-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --tgd-font-ar: 'Cairo', 'Plus Jakarta Sans', sans-serif;
   --tgd-font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --tgd-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --tgd-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 body {
@@ -41,6 +43,23 @@ html[dir="rtl"] h3,
 html[dir="rtl"] h4 {
   font-family: var(--tgd-font-ar);
   letter-spacing: normal;
+}
+
+/* Comprehensive RTL Layout & Alignment Support */
+html[dir="rtl"] .tgd-dropdown-panel {
+  left: auto;
+  right: 0;
+}
+html[dir="rtl"] .text-left {
+  text-align: right;
+}
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  text-align: right;
+}
+html[dir="rtl"] .tgd-breadcrumb {
+  flex-direction: row;
 }
 
 h1, h2, h3, h4, .font-display {
@@ -140,23 +159,30 @@ html[dir="rtl"] .nav-link::after {
 .btn-tgd-primary {
   background-color: var(--tgd-navy);
   color: #FFFFFF;
-  transition: all 0.2s ease;
+  transition: transform 0.22s var(--tgd-ease-out), box-shadow 0.22s var(--tgd-ease-out), background-color 0.2s ease;
 }
 .btn-tgd-primary:hover {
   background-color: var(--tgd-navy-light);
-  box-shadow: 0 10px 15px -3px rgba(11, 27, 61, 0.25);
-  transform: translateY(-1px);
+  box-shadow: 0 12px 20px -4px rgba(11, 27, 61, 0.28);
+  transform: translateY(-1.5px);
+}
+.btn-tgd-primary:active {
+  transform: translateY(0) scale(0.975);
+  box-shadow: 0 4px 10px -2px rgba(11, 27, 61, 0.2);
 }
 
 .btn-tgd-accent {
   background-color: var(--tgd-slate);
   color: #FFFFFF;
-  transition: all 0.2s ease;
+  transition: transform 0.22s var(--tgd-ease-out), box-shadow 0.22s var(--tgd-ease-out), background-color 0.2s ease;
 }
 .btn-tgd-accent:hover {
   background-color: #3b587d;
-  box-shadow: 0 10px 15px -3px rgba(75, 107, 148, 0.3);
-  transform: translateY(-1px);
+  box-shadow: 0 12px 20px -4px rgba(75, 107, 148, 0.32);
+  transform: translateY(-1.5px);
+}
+.btn-tgd-accent:active {
+  transform: translateY(0) scale(0.975);
 }
 
 /* Breadcrumb Styling */
@@ -234,6 +260,237 @@ html[dir="rtl"] .tgd-marquee-track {
 @keyframes tgdMarqueeRtl {
   0% { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(50%, 0, 0); }
+}
+
+/* ==============================================================
+   TGD UNIFIED PREMIUM MOTION SYSTEM (GPU Transform & Opacity Only)
+   ============================================================== */
+
+/* 1. Page Entrance & Navigation Transition */
+main {
+  animation: tgdPageEnter 0.48s var(--tgd-ease-out) both;
+  transition: opacity 0.16s ease;
+}
+body.tgd-page-leaving main {
+  opacity: 0;
+}
+body.tgd-lang-switching main {
+  opacity: 0.25;
+  transition: opacity 0.14s ease;
+}
+@keyframes tgdPageEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 2. Hero Staggered Entrance */
+.tgd-hero-item {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  animation: tgdHeroReveal 0.62s var(--tgd-ease-out) forwards;
+  animation-delay: var(--tgd-delay, 0ms);
+}
+@keyframes tgdHeroReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 3. Scroll-Triggered Progressive Reveals (Triggered Once) */
+.tgd-reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.6s var(--tgd-ease-out) var(--tgd-delay, 0ms),
+              transform 0.6s var(--tgd-ease-out) var(--tgd-delay, 0ms);
+  will-change: opacity, transform;
+}
+.tgd-reveal-fade {
+  opacity: 0;
+  transition: opacity 0.55s var(--tgd-ease-out) var(--tgd-delay, 0ms);
+  will-change: opacity;
+}
+.tgd-reveal-scale {
+  opacity: 0;
+  transform: scale(0.96) translate3d(0, 12px, 0);
+  transition: opacity 0.55s var(--tgd-ease-out) var(--tgd-delay, 0ms),
+              transform 0.55s var(--tgd-ease-out) var(--tgd-delay, 0ms);
+  will-change: opacity, transform;
+}
+.tgd-reveal.is-visible,
+.tgd-reveal-fade.is-visible,
+.tgd-reveal-scale.is-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* 4. Sticky Navigation & Animated Dropdowns / Mobile Drawer */
+.tgd-nav-bar {
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.tgd-nav-bar.tgd-nav-scrolled {
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 28px -8px rgba(11, 27, 61, 0.12);
+}
+.tgd-dropdown-panel {
+  transform: translate3d(0, 8px, 0) scale(0.98);
+  transition: opacity 0.2s var(--tgd-ease-out), transform 0.2s var(--tgd-ease-out), visibility 0.2s;
+}
+.group:hover > .tgd-dropdown-panel,
+.group:focus-within > .tgd-dropdown-panel {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.tgd-chevron {
+  transition: transform 0.22s var(--tgd-ease-out);
+}
+.group:hover .tgd-chevron {
+  transform: rotate(180deg);
+}
+
+/* Smooth Mobile Drawer Open/Close */
+.tgd-mobile-drawer {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translate3d(0, -6px, 0);
+  pointer-events: none;
+  transition: max-height 0.34s var(--tgd-ease-out),
+              opacity 0.26s var(--tgd-ease-out),
+              transform 0.28s var(--tgd-ease-out),
+              padding 0.28s var(--tgd-ease-out);
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom-width: 0 !important;
+}
+.tgd-mobile-drawer.is-open {
+  max-height: 540px;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+  padding-top: 0.75rem !important;
+  padding-bottom: 1.5rem !important;
+  border-bottom-width: 1px !important;
+}
+
+/* 5. Micro-Interactions: Tactile Buttons, Social Icons, Modals & Accordions */
+button:not(:disabled):active,
+a.btn-tgd-primary:active,
+a.btn-tgd-accent:active {
+  transform: scale(0.975);
+}
+.tgd-social-icon {
+  transition: transform 0.24s var(--tgd-ease-spring), background-color 0.2s ease, color 0.2s ease;
+}
+.tgd-social-icon:hover {
+  transform: translateY(-2.5px) scale(1.07);
+}
+.tgd-card img {
+  transition: transform 0.45s var(--tgd-ease-out);
+}
+.tgd-card:hover img {
+  transform: scale(1.03);
+}
+@keyframes tgdModalIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.animate-fadeIn {
+  animation: tgdModalIn 0.28s var(--tgd-ease-out) both;
+}
+
+/* 6. Accessibility: Strictly Respect Reduced Motion Preference */
+/* Motion Graphics: ECG Pulse Trace, Floating Orbs & Orbital Rings */
+@keyframes tgdEcgDraw {
+  0% { stroke-dashoffset: 1200; opacity: 0.2; }
+  15% { opacity: 0.75; }
+  85% { opacity: 0.75; }
+  100% { stroke-dashoffset: 0; opacity: 0.15; }
+}
+.tgd-ecg-line {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: tgdEcgDraw 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes tgdFloatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(2deg); }
+}
+@keyframes tgdFloatReverse {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, 9px, 0) rotate(-2deg); }
+}
+@keyframes tgdOrbitSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes tgdPulseSoft {
+  0%, 100% { transform: scale(1); opacity: 0.45; }
+  50% { transform: scale(1.06); opacity: 0.75; }
+}
+
+.tgd-float-slow {
+  animation: tgdFloatSlow 6s ease-in-out infinite;
+  will-change: transform;
+}
+.tgd-float-reverse {
+  animation: tgdFloatReverse 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+.tgd-orbit-spin {
+  animation: tgdOrbitSpin 28s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+.tgd-orbit-spin-rev {
+  animation: tgdOrbitSpin 38s linear infinite reverse;
+  transform-origin: center;
+  will-change: transform;
+}
+.tgd-pulse-soft {
+  animation: tgdPulseSoft 4.5s ease-in-out infinite;
+}
+
+#tgd-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .tgd-reveal,
+  .tgd-reveal-fade,
+  .tgd-reveal-scale,
+  .tgd-hero-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 @media print {

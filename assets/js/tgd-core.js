@@ -75,6 +75,10 @@
           </div>
 
           <div class="flex items-center gap-3 text-slate-300">
+            <!-- Subtle Winter Snow Toggle -->
+            <button id="tgd-snow-toggle" onclick="window.toggleTgdSnow && window.toggleTgdSnow()" class="bg-slate-800/80 hover:bg-slate-700 text-sky-200 hover:text-white px-2 py-1 rounded-md text-xs font-bold border border-slate-700 transition whitespace-nowrap" title="Toggle Winter Snow">
+              ❄️
+            </button>
             <!-- Single Language Switcher Button -->
             <button onclick="window.tgdI18n.toggleLang()" class="lang-switch-btn bg-slate-800/80 hover:bg-slate-700 text-teal-300 hover:text-white px-2.5 py-1 rounded-md text-xs font-bold flex items-center gap-1.5 border border-slate-700 transition whitespace-nowrap" title="Switch Language / تبديل اللغة">
               <svg class="w-3.5 h-3.5 text-teal-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
@@ -90,7 +94,7 @@
       </div>
 
       <!-- Main Sticky Nav -->
-      <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-all duration-200 shadow-sm">
+      <nav id="tgd-main-nav" class="tgd-nav-bar sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex items-center justify-between h-20 gap-4">
             <!-- Brand Logo -->
@@ -107,9 +111,9 @@
                     <div class="relative group">
                       <a href="${item.href}" class="nav-link inline-flex items-center gap-1 px-3 py-2 text-sm font-semibold text-slate-700 hover:text-[#0B1B3D] transition whitespace-nowrap ${isActive ? 'active text-[#0B1B3D]' : ''}">
                         <span>${item.name}</span>
-                        <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0B1B3D] transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        <svg class="tgd-chevron w-3.5 h-3.5 text-slate-400 group-hover:text-[#0B1B3D]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                       </a>
-                      <div class="absolute left-0 top-full pt-1 w-52 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                      <div class="tgd-dropdown-panel absolute left-0 top-full pt-1 w-52 opacity-0 invisible group-hover:opacity-100 group-hover:visible z-50">
                         <div class="bg-white rounded-xl shadow-xl border border-slate-200 py-1.5">
                           ${item.children.map(ch => `
                             <a href="${ch.href}" class="block px-4 py-2 text-xs font-semibold ${currentPath === ch.key ? 'bg-slate-50 text-[#0B1B3D] font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-[#0B1B3D]'} whitespace-nowrap">
@@ -150,15 +154,16 @@
               <button id="mobile-search-btn" class="p-2 text-slate-600 hover:text-[#0B1B3D] rounded-lg" aria-label="Search">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
               </button>
-              <button id="mobile-menu-btn" class="p-2 text-slate-700 hover:text-[#0B1B3D] focus:outline-none" aria-label="Toggle Navigation Menu">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+              <button id="mobile-menu-btn" class="p-2 text-slate-700 hover:text-[#0B1B3D] focus:outline-none rounded-lg transition" aria-label="Toggle Navigation Menu" aria-expanded="false">
+                <svg id="mobile-menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+                <svg id="mobile-menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Mobile Drawer -->
-        <div id="mobile-drawer" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-3 shadow-lg">
+        <!-- Mobile Drawer (Smoothly Animated) -->
+        <div id="mobile-drawer" class="tgd-mobile-drawer lg:hidden bg-white border-b border-slate-200 px-4 space-y-3 shadow-lg">
           <div class="flex flex-col space-y-1">
             ${navItems.map(item => {
               const isActive = item.keys.includes(currentPath);
@@ -190,12 +195,19 @@
       </nav>
     `;
 
-    // Event Listeners
+    // Event Listeners (Animated Mobile Drawer)
     const mobileBtn = document.getElementById('mobile-menu-btn');
     const drawer = document.getElementById('mobile-drawer');
+    const iconOpen = document.getElementById('mobile-menu-icon-open');
+    const iconClose = document.getElementById('mobile-menu-icon-close');
     if (mobileBtn && drawer) {
       mobileBtn.addEventListener('click', () => {
-        drawer.classList.toggle('hidden');
+        const isOpen = drawer.classList.toggle('is-open');
+        mobileBtn.setAttribute('aria-expanded', String(isOpen));
+        if (iconOpen && iconClose) {
+          iconOpen.classList.toggle('hidden', isOpen);
+          iconClose.classList.toggle('hidden', !isOpen);
+        }
       });
     }
 
@@ -236,19 +248,19 @@
               <div class="space-y-2.5 pt-1">
                 <div class="text-xs font-bold uppercase tracking-wider text-slate-400">${isAr ? 'تابعنا' : 'Follow us'}</div>
                 <div class="flex items-center gap-3">
-                  <a href="${links.instagram}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-[#4B6B94] flex items-center justify-center text-slate-300 hover:text-white transition" title="Instagram" aria-label="Instagram">
+                  <a href="${links.instagram}" target="_blank" rel="noopener noreferrer" class="tgd-social-icon w-9 h-9 rounded-full bg-slate-800 hover:bg-[#4B6B94] flex items-center justify-center text-slate-300 hover:text-white" title="Instagram" aria-label="Instagram">
                     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                   </a>
-                  <a href="${links.youtube}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-[#4B6B94] flex items-center justify-center text-slate-300 hover:text-white transition" title="YouTube" aria-label="YouTube">
+                  <a href="${links.youtube}" target="_blank" rel="noopener noreferrer" class="tgd-social-icon w-9 h-9 rounded-full bg-slate-800 hover:bg-[#4B6B94] flex items-center justify-center text-slate-300 hover:text-white" title="YouTube" aria-label="YouTube">
                     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
                   </a>
-                  <a href="${links.linkedin}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-[#4B6B94] flex items-center justify-center text-slate-300 hover:text-white transition" title="LinkedIn" aria-label="LinkedIn">
+                  <a href="${links.linkedin}" target="_blank" rel="noopener noreferrer" class="tgd-social-icon w-9 h-9 rounded-full bg-slate-800 hover:bg-[#4B6B94] flex items-center justify-center text-slate-300 hover:text-white" title="LinkedIn" aria-label="LinkedIn">
                     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                   </a>
-                  <a href="${links.facebook}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-[#4B6B94] flex items-center justify-center text-slate-300 hover:text-white transition" title="Facebook" aria-label="Facebook">
+                  <a href="${links.facebook}" target="_blank" rel="noopener noreferrer" class="tgd-social-icon w-9 h-9 rounded-full bg-slate-800 hover:bg-[#4B6B94] flex items-center justify-center text-slate-300 hover:text-white" title="Facebook" aria-label="Facebook">
                     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
                   </a>
-                  <a href="${links.telegram}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-[#4B6B94] flex items-center justify-center text-slate-300 hover:text-white transition" title="Telegram" aria-label="Telegram">
+                  <a href="${links.telegram}" target="_blank" rel="noopener noreferrer" class="tgd-social-icon w-9 h-9 rounded-full bg-slate-800 hover:bg-[#4B6B94] flex items-center justify-center text-slate-300 hover:text-white" title="Telegram" aria-label="Telegram">
                     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
                   </a>
                 </div>
@@ -395,10 +407,13 @@
     if (!resultsContainer || !window.tgdStore) return;
 
     const q = query.trim().toLowerCase();
+    const isAr = getI18n().getLang() === 'ar';
     if (!q) {
       resultsContainer.innerHTML = `
         <div class="text-center py-10 text-slate-400 text-sm">
-          Type keywords like <span class="text-teal-600 font-semibold cursor-pointer underline" onclick="fillSearch('Cardiovascular')">Cardiovascular</span>, <span class="text-teal-600 font-semibold cursor-pointer underline" onclick="fillSearch('OSCE')">OSCE</span>.
+          ${isAr
+            ? 'جرّب البحث بكلمات مثل <span class="text-teal-600 font-semibold cursor-pointer underline" onclick="fillSearch(\'Pathology\')">Pathology</span> أو <span class="text-teal-600 font-semibold cursor-pointer underline" onclick="fillSearch(\'Internal Medicine\')">Internal Medicine</span>.'
+            : 'Type keywords like <span class="text-teal-600 font-semibold cursor-pointer underline" onclick="fillSearch(\'Pathology\')">Pathology</span> or <span class="text-teal-600 font-semibold cursor-pointer underline" onclick="fillSearch(\'Internal Medicine\')">Internal Medicine</span>.'}
         </div>
       `;
       return;
@@ -436,7 +451,7 @@
       resultsContainer.innerHTML = `
         <div class="text-center py-12">
           <svg class="w-10 h-10 text-slate-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <p class="text-slate-600 font-medium">No results found for "${query}"</p>
+          <p class="text-slate-600 font-medium">${isAr ? `لا توجد نتائج مطابقة لـ "${query}"` : `No results found for "${query}"`}</p>
         </div>
       `;
       return;
@@ -627,20 +642,315 @@
     });
   }
 
+  // ==============================================================
+  // UNIFIED PREMIUM MOTION ENGINE (Scroll Reveals, Hero Stagger, Counters, Nav Polish)
+  // ==============================================================
+  function initMotionSystem() {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Sticky Navigation Scroll Elevation
+    const onScrollNav = () => {
+      const nav = document.getElementById('tgd-main-nav');
+      if (!nav) return;
+      nav.classList.toggle('tgd-nav-scrolled', window.scrollY > 12);
+    };
+    window.addEventListener('scroll', onScrollNav, { passive: true });
+    onScrollNav();
+
+    // 2. Smooth Page-Exit Transition on Internal Links (reset safely on bfcache pageshow)
+    window.addEventListener('pageshow', () => document.body.classList.remove('tgd-page-leaving'));
+    if (!prefersReduced) {
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest && e.target.closest('a[href]');
+        if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const href = a.getAttribute('href') || '';
+        if (
+          !href ||
+          href.startsWith('#') ||
+          href.startsWith('mailto:') ||
+          href.startsWith('tel:') ||
+          href.startsWith('javascript:') ||
+          a.target === '_blank' ||
+          a.hasAttribute('download')
+        ) return;
+        const isExternal = /^https?:\/\//i.test(href) && !href.startsWith(window.location.origin);
+        if (isExternal) return;
+        document.body.classList.add('tgd-page-leaving');
+      });
+    }
+
+    if (prefersReduced) return;
+
+    // 3. Staggered Hero Entrance (first non-ticker section in <main>)
+    const mainEl = document.querySelector('main');
+    if (mainEl) {
+      const heroSec = Array.from(mainEl.children).find(
+        el => el.tagName === 'SECTION' && el.id !== 'home-news-ticker-section'
+      );
+      if (heroSec) {
+        const heroTargets = heroSec.querySelectorAll('h1, .lg\\:col-span-7 > *, .lg\\:col-span-5 > *, .max-w-3xl > *, .max-w-4xl > *');
+        const uniqueTargets = Array.from(new Set(heroTargets)).filter(el => el.offsetParent !== null).slice(0, 8);
+        uniqueTargets.forEach((el, idx) => {
+          if (!el.classList.contains('tgd-hero-item')) {
+            el.style.setProperty('--tgd-delay', `${Math.min(idx * 65, 340)}ms`);
+            el.classList.add('tgd-hero-item');
+          }
+        });
+      }
+    }
+
+    // 4. One-Shot Scroll Reveal Observer (Never distractingly re-triggers)
+    let revealObserver = null;
+    if ('IntersectionObserver' in window) {
+      revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+      );
+    }
+
+    const registerReveal = (el, delayMs = 0, variant = 'tgd-reveal') => {
+      if (!el || el.dataset.tgdAnimated) return;
+      // Never hide elements inside hidden modals or the top marquee/hero
+      if (el.closest('#home-news-ticker-section') || el.closest('.fixed')) return;
+      el.dataset.tgdAnimated = '1';
+
+      const rect = el.getBoundingClientRect();
+      // Elements already in or above the viewport reveal immediately
+      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+        el.classList.add(variant, 'is-visible');
+        return;
+      }
+
+      if (delayMs > 0) el.style.setProperty('--tgd-delay', `${delayMs}ms`);
+      el.classList.add(variant);
+      if (revealObserver) {
+        revealObserver.observe(el);
+      } else {
+        el.classList.add('is-visible');
+      }
+    };
+
+    const scanRevealTargets = (root) => {
+      if (!root) return;
+      // Progressive stagger for cards & articles inside grids
+      const cards = root.querySelectorAll('.tgd-card, article');
+      cards.forEach((card, idx) => {
+        const stagger = (idx % 4) * 65;
+        registerReveal(card, stagger, 'tgd-reveal');
+      });
+
+      // Below-the-fold sections (skip ticker & first hero)
+      if (root === mainEl || root === document) {
+        const sections = Array.from(document.querySelectorAll('main > section')).filter(
+          (sec, i) => sec.id !== 'home-news-ticker-section' && i > 0
+        );
+        sections.forEach(sec => {
+          const headings = sec.querySelectorAll('h2, h3');
+          headings.forEach(h => {
+            if (!h.closest('.tgd-card') && !h.closest('article')) {
+              registerReveal(h, 0, 'tgd-reveal');
+            }
+          });
+        });
+      }
+    };
+
+    if (mainEl) {
+      scanRevealTargets(mainEl);
+      // Automatically animate dynamically rendered cards (resources, news, team, videos)
+      const mutObs = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          m.addedNodes.forEach(node => {
+            if (node.nodeType === 1) {
+              if (node.matches && (node.matches('.tgd-card') || node.matches('article'))) {
+                registerReveal(node, 40, 'tgd-reveal');
+              } else if (node.querySelectorAll) {
+                scanRevealTargets(node);
+              }
+            }
+          });
+        }
+      });
+      mutObs.observe(mainEl, { childList: true, subtree: true });
+    }
+
+    // 5. Scroll-Triggered Animated Stat Counters
+    const animateCounter = (el) => {
+      if (!el || el.dataset.tgdCounted) return;
+      const raw = (el.textContent || '').trim();
+      const match = raw.match(/^([+\-]?)(\d+(?:[.,]\d+)?)(.*)$/);
+      if (!match) return;
+
+      const prefix = match[1] || '';
+      const numStr = match[2];
+      const suffix = match[3] || '';
+      const hasComma = numStr.includes(',');
+      const hasDecimal = !hasComma && numStr.includes('.');
+      const decimals = hasDecimal ? numStr.split('.')[1].length : 0;
+      const target = parseFloat(numStr.replace(/,/g, ''));
+      if (isNaN(target) || target === 0) return;
+
+      el.dataset.tgdCounted = '1';
+      const duration = 900;
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // cubic ease-out
+        const current = target * eased;
+        let formatted;
+        if (hasDecimal) {
+          formatted = current.toFixed(decimals);
+        } else {
+          const rounded = Math.round(current);
+          formatted = hasComma ? rounded.toLocaleString('en-US') : String(rounded);
+        }
+        el.textContent = `${prefix}${formatted}${suffix}`;
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = raw; // guarantee exact final text
+        }
+      };
+      requestAnimationFrame(step);
+    };
+
+    const counterSelectors = '#stat-summaries, #stat-years, #stat-campaigns, #stat-students, [data-counter]';
+    const counterEls = document.querySelectorAll(counterSelectors);
+    if (counterEls.length && 'IntersectionObserver' in window) {
+      const counterObs = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      counterEls.forEach(el => counterObs.observe(el));
+    }
+  }
+
   // Re-render when language changes
   window.addEventListener('tgd:langchange', () => {
     renderHeader();
     renderFooter();
     adaptLinksForLocalPreview();
+    if (window.tgdI18n) window.tgdI18n.applyLanguage(window.tgdI18n.getLang());
     // remove modal so it regenerates with current language text
     const m = document.getElementById('tgd-search-modal');
     if (m) m.remove();
   });
 
+  // ==============================================================
+  // SUBTLE WINTER SNOWFALL CANVAS (Lightweight, Non-Intrusive, Toggleable)
+  // ==============================================================
+  let snowRafId = null;
+  let snowEnabled = localStorage.getItem('tgd_winter_snow') !== 'off';
+
+  function initWinterSnow() {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !snowEnabled) {
+      stopWinterSnow();
+      return;
+    }
+
+    let canvas = document.getElementById('tgd-snow-canvas');
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.id = 'tgd-snow-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(canvas);
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let w = (canvas.width = window.innerWidth);
+    let h = (canvas.height = window.innerHeight);
+
+    const onResize = () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+
+    // Gentle, minimal count (34 snowflakes on desktop, 20 on mobile)
+    const count = w < 640 ? 20 : 34;
+    const flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 1.4 + Math.random() * 2.4,
+      speedY: 0.45 + Math.random() * 0.85,
+      drift: Math.random() * Math.PI * 2,
+      driftSpeed: 0.008 + Math.random() * 0.012,
+      opacity: 0.35 + Math.random() * 0.45
+    }));
+
+    const draw = () => {
+      if (!snowEnabled) return;
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.y += f.speedY;
+        f.drift += f.driftSpeed;
+        f.x += Math.sin(f.drift) * 0.45;
+
+        if (f.y > h + 6) {
+          f.y = -6;
+          f.x = Math.random() * w;
+        }
+        if (f.x > w + 6) f.x = -6;
+        if (f.x < -6) f.x = w + 6;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        // Soft ice-blue/white tint visible gently on both white and navy backgrounds
+        ctx.fillStyle = `rgba(186, 224, 250, ${f.opacity})`;
+        ctx.fill();
+      }
+      snowRafId = requestAnimationFrame(draw);
+    };
+
+    if (snowRafId) cancelAnimationFrame(snowRafId);
+    draw();
+  }
+
+  function stopWinterSnow() {
+    if (snowRafId) {
+      cancelAnimationFrame(snowRafId);
+      snowRafId = null;
+    }
+    const canvas = document.getElementById('tgd-snow-canvas');
+    if (canvas) canvas.remove();
+  }
+
+  window.toggleTgdSnow = function () {
+    snowEnabled = !snowEnabled;
+    localStorage.setItem('tgd_winter_snow', snowEnabled ? 'on' : 'off');
+    const btn = document.getElementById('tgd-snow-toggle');
+    if (btn) btn.style.opacity = snowEnabled ? '1' : '0.45';
+    if (snowEnabled) initWinterSnow();
+    else stopWinterSnow();
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
     renderHeader();
     renderFooter();
     adaptLinksForLocalPreview();
+    // Initialize motion after initial page scripts populate stats/cards
+    requestAnimationFrame(() => {
+      initMotionSystem();
+      initWinterSnow();
+    });
   });
 
   window.openSearchModal = openSearchModal;
